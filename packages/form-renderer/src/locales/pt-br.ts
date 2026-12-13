@@ -1,5 +1,5 @@
 export default {
-  'Made with HeyForm': 'Feito com <icon></icon> <span>HeyForm</span>',
+  'Made with HeyForm': 'Feito com <icon></icon> <span>Clariyu Forms</span>',
   'This field is required': 'Este campo é obrigatório',
   'File type is not supported': 'Tipo de arquivo não suportado',
   "File size can't exceed {{size}}": 'O tamanho do arquivo não pode exceder {{size}}',

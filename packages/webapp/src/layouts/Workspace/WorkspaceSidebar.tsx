@@ -30,11 +30,6 @@ interface LinkProps {
 }
 
 const RESOURCE_LINKS = [
-  {
-    icon: IconLocation,
-    title: 'workspace.sidebar.gettingStarted',
-    href: 'https://docs.heyform.net/quickstart/create-a-form'
-  }
 ]
 
 const Link: FC<LinkProps> = ({ to, icon: Icon, label }) => {
@@ -150,7 +145,6 @@ const WorkspaceSidebarComponent = () => {
           ))}
 
           {/* Changelog */}
-          <ChangelogButton />
         </nav>
       </div>
 

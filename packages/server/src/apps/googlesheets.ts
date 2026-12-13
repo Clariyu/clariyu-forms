@@ -441,7 +441,7 @@ export function createGoogleSheetsApp(apiUrl = GOOGLE_SHEETS_API) {
         type: 'select',
         name: 'sheet',
         label: 'Tab',
-        description: 'Row 1 holds the column headers; HeyForm adds one for each new question.',
+        description: 'Row 1 holds the column headers; Clariyu Forms adds one for each new question.',
         placeholder: 'First tab',
         dependsOn: ['spreadsheet'],
         visibleWhen: { createSpreadsheet: false },
@@ -467,7 +467,7 @@ export function createGoogleSheetsApp(apiUrl = GOOGLE_SHEETS_API) {
       const sheets = new SheetsClient(apiUrl, auth.accessToken)
 
       if (config.createSpreadsheet) {
-        const created = await sheets.create(form?.name || 'HeyForm submissions')
+        const created = await sheets.create(form?.name || 'Clariyu Forms submissions')
 
         return {
           createSpreadsheet: false,

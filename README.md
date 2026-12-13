@@ -1,3 +1,21 @@
+# Clariyu Forms
+
+Clariyu's copy of [HeyForm](https://github.com/heyform/heyform), the open-source form builder, running at
+https://form.clariyu.com. Our changes live on the `clariyu` branch:
+
+- Rebranded as Clariyu Forms (name, icons, emails, no "Powered by" badge, no links to HeyForm's help site).
+- Every push to `clariyu` builds `ghcr.io/clariyu/clariyu-forms` (ARM) with `.github/workflows/clariyu-image.yml`.
+
+HeyForm is licensed under the AGPL-3.0, and so is this copy: the source of what runs at form.clariyu.com is this
+repository. All credit for the form builder goes to the HeyForm authors.
+
+## REST API
+
+The API is HeyForm's: see its [REST API documentation](https://docs.heyform.net/rest-api). Keys are made in the
+dashboard under your account's API access.
+
+---
+
 <br /><br />
 
 <div align="center">

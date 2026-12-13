@@ -508,11 +508,11 @@
   "oauth": {
     "title": "Autorizar",
     "headline": "Conecte-se com {{name}}",
-    "subHeadline": "Use {{name}} para integrar o HeyForm com seus aplicativos favoritos, como bate-papo, e-mail ou SMS.",
+    "subHeadline": "Use {{name}} para integrar o Clariyu Forms com seus aplicativos favoritos, como bate-papo, e-mail ou SMS.",
     "would": "{{name}} gostaria de:",
     "scopes": [
       "Ler dados do usuário",
-      "Acessar nome, e-mail, foto de perfil e outras informações da sua conta HeyForm.",
+      "Acessar nome, e-mail, foto de perfil e outras informações da sua conta Clariyu Forms.",
       "Acessar espaço de trabalho",
       "Acessar informações dos seus espaços de trabalho.",
       "Acessar projeto",
@@ -626,7 +626,7 @@
       "required": "O endereço de e-mail não pode ficar vazio",
       "sentSuccess_one": "{{count}} convite enviado",
       "sentSuccess_other": "{{count}} convites enviados",
-      "sentSuccessMessage": "Os membros convidados foram notificados por e-mail para se inscreverem no HeyForm"
+      "sentSuccessMessage": "Os membros convidados foram notificados por e-mail para se inscreverem no Clariyu Forms"
     }
   },
   "settings": {
@@ -639,8 +639,8 @@
     },
     "branding": {
       "title": "Marca",
-      "removeBrandingHeadline": "Remover a marca HeyForm",
-      "removeBrandingSubHeadline": "Para fazer com que o HeyForm pareça ser propriedade total da sua marca, remova o logotipo do HeyForm no rodapé do formulário.",
+      "removeBrandingHeadline": "Remover a marca Clariyu Forms",
+      "removeBrandingSubHeadline": "Para fazer com que o Clariyu Forms pareça ser propriedade total da sua marca, remova o logotipo do Clariyu Forms no rodapé do formulário.",
       "viewBrandKit": "Visualizar",
       "logo": {
         "title": "Logotipo",
@@ -700,7 +700,7 @@
         "headline": "Tem certeza de que deseja excluir permanentemente o formulário: {{name}}?",
         "subHeadline": "Depois de confirmar a exclusão do formulário, todos os dados relacionados ao formulário serão removidos permanentemente."
       },
-      "tip": "Você pode restaurar qualquer formulário excluído nos últimos 30 dias. <a>Leia mais <icon /></a>"
+      "tip": "Você pode restaurar qualquer formulário excluído nos últimos 30 dias."
     },
     "members": {
       "title": "Membros",
@@ -847,8 +847,8 @@
       "submit": "Gerar perguntas"
     },
     "chat": {
-      "title": "Assistente de IA do HeyForm",
-      "welcome": "Bem-vindo ao Assistente de IA do HeyForm! Este é um recurso inovador desenvolvido com tecnologia de IA de ponta, projetado para ajudá-lo a criar perguntas e lógicas de formulário.",
+      "title": "Assistente de IA do Clariyu Forms",
+      "welcome": "Bem-vindo ao Assistente de IA do Clariyu Forms! Este é um recurso inovador desenvolvido com tecnologia de IA de ponta, projetado para ajudá-lo a criar perguntas e lógicas de formulário.",
       "compose": "Pergunte-me qualquer coisa...",
       "fieldsUpdated": "As perguntas do seu formulário foram atualizadas.",
       "logicUpdated": "A lógica do seu formulário foi atualizada.",
@@ -935,9 +935,9 @@
       "fileManagement": "Gerenciamento de arquivos",
       "mapFields": {
         "headline": "Mapear campos",
-        "subHeadline": "Mapeie as perguntas do HeyForm para as colunas em {{name}}. Se você alterar uma coluna em {{name}}, atualize o mapeamento aqui também; caso contrário, a integração pode não funcionar como esperado.",
+        "subHeadline": "Mapeie as perguntas do Clariyu Forms para as colunas em {{name}}. Se você alterar uma coluna em {{name}}, atualize o mapeamento aqui também; caso contrário, a integração pode não funcionar como esperado.",
         "requried": "O mapeamento de campos não pode ficar vazio",
-        "leftPlaceholder": "Selecione uma pergunta do HeyForm",
+        "leftPlaceholder": "Selecione uma pergunta do Clariyu Forms",
         "rightPlaceholder": "Coluna {{name}}",
         "requireLeft": "O lado esquerdo do campo {{index}} não pode ficar vazio",
         "requireRight": "O lado direito do campo {{index}} não pode ficar vazio",
@@ -945,7 +945,7 @@
       },
       "authorization": {
         "headline": "Autorização",
-        "subHeadline": "Em primeiro lugar, autorize o HeyForm a acessar seus dados.",
+        "subHeadline": "Em primeiro lugar, autorize o Clariyu Forms a acessar seus dados.",
         "loginWith": "Faça login com {{name}}"
       },
       "webhook": {
@@ -955,7 +955,7 @@
       "telegram": {
         "label": "ID do bate-papo",
         "required": "O ID do bate-papo não pode ficar vazio",
-        "footer": "Adicione <a>@HeyForm_bot</a> ao seu grupo do Telegram e digite <code>/start@HeyForm_bot</code> no grupo. Você receberá uma mensagem com um ID de bate-papo."
+        "footer": "Adicione <a>@Clariyu Forms_bot</a> ao seu grupo do Telegram e digite <code>/start@Clariyu Forms_bot</code> no grupo. Você receberá uma mensagem com um ID de bate-papo."
       },
       "legacyslack": {
         "label": "URL do webhook",
@@ -996,7 +996,7 @@
         },
         "folder": {
           "headline": "Selecione uma pasta",
-          "footer": "Você pode selecionar uma pasta para colocar os arquivos carregados do seu HeyForm."
+          "footer": "Você pode selecionar uma pasta para colocar os arquivos carregados do seu Clariyu Forms."
         }
       },
       "googlesheets": {
@@ -1145,7 +1145,7 @@
         "description": "Descrição",
         "preview": {
           "headline": "Visualização",
-          "subHeadline": "HeyForm gera automaticamente uma imagem <a>Open Graph</a> para você. Você também pode <button>fazer upload de sua própria imagem</button>.",
+          "subHeadline": "Clariyu Forms gera automaticamente uma imagem <a>Open Graph</a> para você. Você também pode <button>fazer upload de sua própria imagem</button>.",
           "uploadTitle": "Carregue sua própria imagem Open Graph",
           "uploadDescription": "Tamanho recomendado: 1200x630 | JPG, PNG."
         }
@@ -1184,7 +1184,7 @@
         "bottomRight": "Canto inferior direito",
         "transparentBackground": "Fundo transparente",
         "code": {
-          "headline": "Adicione HeyForm ao seu site",
+          "headline": "Adicione Clariyu Forms ao seu site",
           "subHeadline": "Cole o seguinte trecho de código na seção do corpo do seu site."
         }
       }
@@ -1195,7 +1195,7 @@
         "title": "Geral",
         "archive": {
           "headline": "Arquivo de envio",
-          "subHeadline": "Desative o arquivo de envios se preferir que o HeyForm não salve seus envios."
+          "subHeadline": "Desative o arquivo de envios se preferir que o Clariyu Forms não salve seus envios."
         },
         "redirect": {
           "headline": "Redirecionar ao concluir",
@@ -1287,7 +1287,7 @@
         },
         "recipients": {
           "headline": "Destinatários adicionais",
-          "subHeadline": "Envie as respostas também para estes endereços, mesmo sem conta no HeyForm. Um endereço por linha, até {{max}}.",
+          "subHeadline": "Envie as respostas também para estes endereços, mesmo sem conta no Clariyu Forms. Um endereço por linha, até {{max}}.",
           "placeholder": "name@example.com",
           "invalid": "{{email}} não é um endereço de e-mail válido",
           "tooMany": "Adicione no máximo {{max}} destinatários"
@@ -1429,7 +1429,7 @@
         "payment": {
           "title": "Pagamento",
           "headline": "Conectar ao Stripe",
-          "subHeadline": "<div>Colete e receba pagamentos diretamente em sua conta bancária fornecida pelo Stripe.</div><div>Os usuários gratuitos do HeyForm coletam pagamentos à taxa de <a>5% de comissão HeyForm + taxa de transação Stripe.</a></div><div>Para remover a comissão de 5% do HeyForm sobre pagamentos, atualize para <button>HeyForm Premium</button>.</div>",
+          "subHeadline": "<div>Collect payments with Stripe, paid straight into your bank account.</div>",
           "stripeAccount": "Conta Stripe",
           "revoke": "Revogar",
           "price": "Preço",
@@ -1487,7 +1487,7 @@
           "subHeadline": "Campos ocultos permitem rastrear informações sem exibi-las para quem responde ao formulário. Eles ficam invisíveis para os respondentes e ajudam a coletar e usar dados com mais eficiência.",
           "addHiddenField": "Adicionar campo oculto",
           "updateHiddenField": "Atualizar campo oculto",
-          "emptyState": "O campo oculto permite uma coleta de dados eficiente e invisível. <a>Leia mais <icon /></a>",
+          "emptyState": "O campo oculto permite uma coleta de dados eficiente e invisível.",
           "name": "Nome"
         },
         "variable": {
@@ -1495,7 +1495,7 @@
           "subHeadline": "Uma variável de formulário representa um valor oculto calculado com base nas respostas dos respondentes. Por exemplo, ela pode ser usada para calcular a pontuação de um questionário.",
           "addVariable": "Adicionar variável",
           "updateVariable": "Atualizar variável",
-          "emptyState": "A variável calcula valores ocultos das respostas. <a>Leia mais <icon /></a>",
+          "emptyState": "A variável calcula valores ocultos das respostas.",
           "type": "Tipo",
           "name": "Nome",
           "defaultValue": "Valor padrão"
@@ -1510,7 +1510,7 @@
           "when": "Quando",
           "then": "Então",
           "deleteRule": "Excluir regra",
-          "emptyState": "A lógica permite que os formulários reajam às respostas. <a>Leia mais <icon /></a>",
+          "emptyState": "A lógica permite que os formulários reajam às respostas.",
           "singleRule": "1 regra foi definida",
           "multipleRules": "{{count}} regras foram definidas",
           "redirect": "Redirecionar ao concluir",
@@ -1570,7 +1570,7 @@
     "subHeadline": "As alterações nas configurações da conta serão aplicadas a todos os seus espaços de trabalho.",
     "avatar": {
       "headline": "avatar",
-      "subHeadline": "O Gravatar é usado por padrão como seu avatar HeyForm. Você pode enviar seu avatar personalizado aqui."
+      "subHeadline": "O Gravatar é usado por padrão como seu avatar Clariyu Forms. Você pode enviar seu avatar personalizado aqui."
     },
     "name": "Seu nome",
     "email": {

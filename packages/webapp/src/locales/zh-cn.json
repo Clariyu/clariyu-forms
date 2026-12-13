@@ -508,19 +508,19 @@
   "oauth": {
     "title": "授权",
     "headline": "连接 {{name}}",
-    "subHeadline": "使用 {{name}} 将 HeyForm 与您喜欢的应用集成，例如聊天、电子邮件或短信。",
+    "subHeadline": "使用 {{name}} 将 Clariyu Forms 与您喜欢的应用集成，例如聊天、电子邮件或短信。",
     "would": "{{name}} 希望能够：",
     "scopes": [
       "工作区读取",
-      "检索您 HeyForm 账户中所有工作区的数据",
+      "检索您 Clariyu Forms 账户中所有工作区的数据",
       "项目读取",
-      "检索您 HeyForm 工作区中所有项目的数据",
+      "检索您 Clariyu Forms 工作区中所有项目的数据",
       "表单读取",
-      "检索您 HeyForm 项目中所有表单的数据",
+      "检索您 Clariyu Forms 项目中所有表单的数据",
       "提交读取",
       "检索您收集的表单提交数据",
       "账户读取",
-      "检索您的 HeyForm 账户信息"
+      "检索您的 Clariyu Forms 账户信息"
     ]
   },
   "workspace": {
@@ -636,7 +636,7 @@
       "required": "电子邮件地址不能为空",
       "sentSuccess_one": "{{count}} 封邀请已发送",
       "sentSuccess_other": "{{count}} 封邀请已发送",
-      "sentSuccessMessage": "已通知受邀成员通过电子邮件注册 HeyForm"
+      "sentSuccessMessage": "已通知受邀成员通过电子邮件注册 Clariyu Forms"
     }
   },
   "settings": {
@@ -649,8 +649,8 @@
     },
     "branding": {
       "title": "品牌",
-      "removeBrandingHeadline": "移除 HeyForm 品牌",
-      "removeBrandingSubHeadline": "为了让 HeyForm 完全属于您的品牌，移除表单页脚中的 HeyForm 标志。",
+      "removeBrandingHeadline": "移除 Clariyu Forms 品牌",
+      "removeBrandingSubHeadline": "为了让 Clariyu Forms 完全属于您的品牌，移除表单页脚中的 Clariyu Forms 标志。",
       "viewBrandKit": "查看",
       "logo": {
         "title": "标志（Logo）",
@@ -680,7 +680,7 @@
       "unused": "没有表单在使用",
       "disconnect": "断开连接",
       "disconnectHeadline": "断开 {{account}}？",
-      "disconnectDescription": "HeyForm 将停止使用此账号，并请求 {{provider}} 撤销其访问权限。使用它的集成将暂停，其提交数据将等待，直到有人选择其他账号或重新连接此账号。"
+      "disconnectDescription": "Clariyu Forms 将停止使用此账号，并请求 {{provider}} 撤销其访问权限。使用它的集成将暂停，其提交数据将等待，直到有人选择其他账号或重新连接此账号。"
     },
     "exportData": {
       "title": "导出数据",
@@ -723,7 +723,7 @@
         "headline": "您确定要永久删除表单：{{name}} 吗？",
         "subHeadline": "一旦确认删除表单，与该表单相关的所有数据将被永久删除。"
       },
-      "tip": "您可以在最近30天内恢复任何已删除的表单。<a>阅读更多 <icon /></a>"
+      "tip": "您可以在最近30天内恢复任何已删除的表单。"
     },
     "members": {
       "title": "成员",
@@ -874,8 +874,8 @@
       "submit": "生成问题"
     },
     "chat": {
-      "title": "HeyForm AI 助手",
-      "welcome": "欢迎使用 HeyForm 的 AI 助手！这是一个由最先进的 AI 技术驱动的创新功能，旨在帮助您创建表单问题和逻辑。",
+      "title": "Clariyu Forms AI 助手",
+      "welcome": "欢迎使用 Clariyu Forms 的 AI 助手！这是一个由最先进的 AI 技术驱动的创新功能，旨在帮助您创建表单问题和逻辑。",
       "compose": "问我任何问题...",
       "fieldsUpdated": "您的表单问题已更新。",
       "logicUpdated": "您的表单逻辑已更新。",
@@ -962,9 +962,9 @@
       "fileManagement": "文件管理",
       "mapFields": {
         "headline": "映射字段",
-        "subHeadline": "将 HeyForm 映射到 {{name}} 列。如果您更改了 {{name}} 上的列，请在此处更新，否则集成将无法正常工作。",
+        "subHeadline": "将 Clariyu Forms 映射到 {{name}} 列。如果您更改了 {{name}} 上的列，请在此处更新，否则集成将无法正常工作。",
         "requried": "映射字段不能为空",
-        "leftPlaceholder": "选择一个 HeyForm 问题",
+        "leftPlaceholder": "选择一个 Clariyu Forms 问题",
         "rightPlaceholder": "{{name}} 列",
         "requireLeft": "字段 {{index}} 的左侧不能为空",
         "requireRight": "字段 {{index}} 的右侧不能为空",
@@ -972,7 +972,7 @@
       },
       "authorization": {
         "headline": "授权",
-        "subHeadline": "首先，请授权 HeyForm 访问您的数据。",
+        "subHeadline": "首先，请授权 Clariyu Forms 访问您的数据。",
         "loginWith": "使用 {{name}} 登录"
       },
       "webhook": {
@@ -982,7 +982,7 @@
       "telegram": {
         "label": "聊天 ID",
         "required": "聊天 ID 不能为空",
-        "footer": "将 <a>@HeyForm_bot</a> 添加到您的 Telegram 群组，并在群组中输入 <code>/start@HeyForm_bot</code>。然后您将收到一条包含聊天 ID 的消息。"
+        "footer": "将 <a>@Clariyu Forms_bot</a> 添加到您的 Telegram 群组，并在群组中输入 <code>/start@Clariyu Forms_bot</code>。然后您将收到一条包含聊天 ID 的消息。"
       },
       "legacyslack": {
         "label": "Webhook URL",
@@ -1023,7 +1023,7 @@
         },
         "folder": {
           "headline": "选择一个文件夹",
-          "footer": "您可以选择一个文件夹来存放从 HeyForm 上传的文件。"
+          "footer": "您可以选择一个文件夹来存放从 Clariyu Forms 上传的文件。"
         }
       },
       "googlesheets": {
@@ -1136,7 +1136,7 @@
       "auth": {
         "apiKey": "API 密钥",
         "apiKeySaved": "已保存密钥（{{hint}}）。留空则继续使用该密钥。",
-        "connectDescription": "连接你的 {{name}} 账号，以便 HeyForm 向其发送提交数据。",
+        "connectDescription": "连接你的 {{name}} 账号，以便 Clariyu Forms 向其发送提交数据。",
         "connectAccount": "连接 {{name}} 账号",
         "reconnect": "重新连接",
         "reconnectAccount": "重新连接 {{name}} 账号",
@@ -1184,7 +1184,7 @@
             },
             "sheet": {
               "label": "工作表",
-              "description": "第 1 行为列标题；每出现一个新问题，HeyForm 会添加一个标题。",
+              "description": "第 1 行为列标题；每出现一个新问题，Clariyu Forms 会添加一个标题。",
               "placeholder": "第一个工作表"
             }
           }
@@ -1207,7 +1207,7 @@
         },
         "email": {
           "title": "通过电子邮件分享",
-          "subject": "能否花点时间填写这个 heyform？",
+          "subject": "能否花点时间填写这个 Clariyu Forms？",
           "body": "如果您能填写这个表单，我们将不胜感激：{{url}}。谢谢。"
         },
         "useCustomDomain": "使用自定义域名"
@@ -1219,7 +1219,7 @@
         "description": "描述",
         "preview": {
           "headline": "预览",
-          "subHeadline": "HeyForm 自动为您生成一个<a>Open Graph</a> 图像，您也可以 <button>上传您自己的图像</button>。",
+          "subHeadline": "Clariyu Forms 自动为您生成一个<a>Open Graph</a> 图像，您也可以 <button>上传您自己的图像</button>。",
           "uploadTitle": "上传您自己的 Open Graph 图像",
           "uploadDescription": "推荐尺寸：1200x630 | JPG, PNG。"
         }
@@ -1258,7 +1258,7 @@
         "bottomRight": "右下角",
         "transparentBackground": "透明背景",
         "code": {
-          "headline": "将 HeyForm 添加到您的网站",
+          "headline": "将 Clariyu Forms 添加到您的网站",
           "subHeadline": "将以下代码片段粘贴到您网站的body部分。"
         }
       }
@@ -1269,7 +1269,7 @@
         "title": "常规",
         "archive": {
           "headline": "提交存档",
-          "subHeadline": "如果您不希望 HeyForm 保存您的提交数据，可以关闭提交存档功能。"
+          "subHeadline": "如果您不希望 Clariyu Forms 保存您的提交数据，可以关闭提交存档功能。"
         },
         "redirect": {
           "headline": "完成后重定向",
@@ -1365,7 +1365,7 @@
         },
         "recipients": {
           "headline": "其他收件人",
-          "subHeadline": "即使没有 HeyForm 账户，也会将提交内容通过邮件发送到这些地址。每行一个地址，最多 {{max}} 个。",
+          "subHeadline": "即使没有 Clariyu Forms 账户，也会将提交内容通过邮件发送到这些地址。每行一个地址，最多 {{max}} 个。",
           "placeholder": "name@example.com",
           "invalid": "{{email}} 不是有效的电子邮件地址",
           "tooMany": "最多可添加 {{max}} 个收件人"
@@ -1511,7 +1511,7 @@
         "payment": {
           "title": "支付",
           "headline": "连接到 Stripe",
-          "subHeadline": "<div>通过 Stripe 直接在您的银行账户中收款。</div><div>免费HeyForm用户收款时需支付<a>5% HeyForm 佣金 + Stripe 交易费。</a></div><div>要取消5%的 HeyForm 佣金，请升级到<button>HeyForm Premium</button>。</div>",
+          "subHeadline": "<div>Collect payments with Stripe, paid straight into your bank account.</div>",
           "stripeAccount": "Stripe 账户",
           "revoke": "撤销",
           "price": "价格",
@@ -1569,7 +1569,7 @@
           "subHeadline": "隐藏字段使您能够跟踪调查对象。它们对填写表单的人是不可见的，但可以高效地收集和利用数据。",
           "addHiddenField": "添加隐藏字段",
           "updateHiddenField": "更新隐藏字段",
-          "emptyState": "隐藏字段允许进行不可见的高效数据收集。 <a>了解更多 <icon /></a>",
+          "emptyState": "隐藏字段允许进行不可见的高效数据收集。",
           "name": "名称"
         },
         "variable": {
@@ -1577,7 +1577,7 @@
           "subHeadline": "表单变量表示基于受访者响应的隐藏计算值。例如，它可以用于计算测验的分数。",
           "addVariable": "添加变量",
           "updateVariable": "更新变量",
-          "emptyState": "变量从响应中计算隐藏值。 <a>了解更多 <icon /></a>",
+          "emptyState": "变量从响应中计算隐藏值。",
           "type": "类型",
           "name": "名称",
           "defaultValue": "默认值"
@@ -1592,7 +1592,7 @@
           "when": "当",
           "then": "则",
           "deleteRule": "删除规则",
-          "emptyState": "逻辑使表单能够对响应做出反应。 <a>了解更多 <icon /></a>",
+          "emptyState": "逻辑使表单能够对响应做出反应。",
           "singleRule": "已设置1条规则",
           "multipleRules": "已设置{{count}}条规则",
           "redirect": "完成后重定向",
@@ -1745,7 +1745,7 @@
     "subHeadline": "账户设置的更改将应用于您所有的工作区。",
     "avatar": {
       "headline": "头像",
-      "subHeadline": "默认使用 Gravatar 作为您的 HeyForm 头像，您可以在这里上传自定义头像。"
+      "subHeadline": "默认使用 Gravatar 作为您的 Clariyu Forms 头像，您可以在这里上传自定义头像。"
     },
     "name": "您的姓名",
     "managedBy": "由 {{provider}} 管理，在那里修改后，下次登录时生效。",

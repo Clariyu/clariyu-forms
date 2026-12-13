@@ -508,24 +508,24 @@
   "oauth": {
     "title": "Autoryzacja",
     "headline": "Połącz się z {{name}}",
-    "subHeadline": "Użyj {{name}}, aby zintegrować HeyForm z ulubionymi aplikacjami, takimi jak Chat, Email lub SMS.",
+    "subHeadline": "Użyj {{name}}, aby zintegrować Clariyu Forms z ulubionymi aplikacjami, takimi jak Chat, Email lub SMS.",
     "would": "{{name}} chciałby:",
     "scopes": [
       "Odczyt przestrzeni roboczej",
-      "Pobierz dane o wszystkich przestrzeniach roboczych w swoim koncie HeyForm",
+      "Pobierz dane o wszystkich przestrzeniach roboczych w swoim koncie Clariyu Forms",
       "Odczyt projektu",
-      "Pobierz dane o wszystkich projektach w swojej przestrzeni roboczej HeyForm",
+      "Pobierz dane o wszystkich projektach w swojej przestrzeni roboczej Clariyu Forms",
       "Odczyt formularza",
-      "Pobierz dane o wszystkich formularzach w swoim projekcie HeyForm",
+      "Pobierz dane o wszystkich formularzach w swoim projekcie Clariyu Forms",
       "Odczyt zgłoszeń",
       "Pobierz zgłoszenia formularza, które zebrałeś",
       "Odczyt kont",
-      "Pobierz informacje o swoim koncie HeyForm"
+      "Pobierz informacje o swoim koncie Clariyu Forms"
     ]
   },
   "workspace": {
     "notExist": "To miejsce pracy nie istnieje.",
-    "backHome": "Powrót do HeyForm",
+    "backHome": "Powrót do Clariyu Forms",
     "appearance": {
       "title": "Wygląd",
       "system": "Preferencje systemowe",
@@ -626,15 +626,15 @@
       "required": "Adres e-mail nie może być pusty",
       "sentSuccess_one": "{{count}} zaproszenie wysłane",
       "sentSuccess_other": "{{count}} zaproszeń wysłanych",
-      "sentSuccessMessage": "Zaproszeni członkowie zostali powiadomieni e-mailem, aby zarejestrować się w HeyForm"
+      "sentSuccessMessage": "Zaproszeni członkowie zostali powiadomieni e-mailem, aby zarejestrować się w Clariyu Forms"
     }
   },
   "settings": {
     "title": "Ustawienia miejsca pracy",
     "branding": {
       "title": "Branding",
-      "removeBrandingHeadline": "Usuń branding HeyForm",
-      "removeBrandingSubHeadline": "Aby HeyForm wyglądał jak całkowicie należący do Twojej marki, usuń logo HeyForm w stopce formularza.",
+      "removeBrandingHeadline": "Usuń branding Clariyu Forms",
+      "removeBrandingSubHeadline": "Aby Clariyu Forms wyglądał jak całkowicie należący do Twojej marki, usuń logo Clariyu Forms w stopce formularza.",
       "viewBrandKit": "Zobacz",
       "logo": {
         "title": "Logo",
@@ -700,7 +700,7 @@
         "headline": "Czy na pewno chcesz trwale usunąć formularz: {{name}}?",
         "subHeadline": "Po potwierdzeniu usunięcia formularza wszystkie dane związane z formularzem zostaną trwale usunięte."
       },
-      "tip": "Możesz przywrócić dowolny formularz usunięty w ciągu ostatnich 30 dni. <a>Przeczytaj więcej <icon /></a>"
+      "tip": "Możesz przywrócić dowolny formularz usunięty w ciągu ostatnich 30 dni."
     },
     "members": {
       "title": "Członkowie",
@@ -800,8 +800,8 @@
       "defaultName": "Bez tytułu"
     },
     "chat": {
-      "title": "HeyForm Asystent AI",
-      "welcome": "Witamy w HeyForm Asystent AI! To innowacyjna funkcja zasilana najnowocześniejszą technologią AI, zaprojektowana, aby pomóc Ci tworzyć pytania i logikę formularzy.",
+      "title": "Clariyu Forms Asystent AI",
+      "welcome": "Witamy w Clariyu Forms Asystent AI! To innowacyjna funkcja zasilana najnowocześniejszą technologią AI, zaprojektowana, aby pomóc Ci tworzyć pytania i logikę formularzy.",
       "compose": "Zapytaj mnie o cokolwiek...",
       "fieldsUpdated": "Pytania w Twoim formularzu zostały zaktualizowane.",
       "logicUpdated": "Logika Twojego formularza została zaktualizowana.",
@@ -873,9 +873,9 @@
       "fileManagement": "Zarządzanie plikami",
       "mapFields": {
         "headline": "Mapuj pola",
-        "subHeadline": "Mapuj HeyForm do kolumn {{name}}. Jeśli zmienisz kolumnę w {{name}}, zaktualizuj ją również tutaj, w przeciwnym razie integracja nie będzie działać zgodnie z oczekiwaniami.",
+        "subHeadline": "Mapuj Clariyu Forms do kolumn {{name}}. Jeśli zmienisz kolumnę w {{name}}, zaktualizuj ją również tutaj, w przeciwnym razie integracja nie będzie działać zgodnie z oczekiwaniami.",
         "requried": "Pole mapy nie może być puste",
-        "leftPlaceholder": "Wybierz pytanie HeyForm",
+        "leftPlaceholder": "Wybierz pytanie Clariyu Forms",
         "rightPlaceholder": "Kolumna {{name}}",
         "requireLeft": "Lewa strona pola {{index}} nie może być pusta",
         "requireRight": "Prawa strona pola {{index}} nie może być pusta",
@@ -883,7 +883,7 @@
       },
       "authorization": {
         "headline": "Autoryzacja",
-        "subHeadline": "Najpierw proszę autoryzować HeyForm do dostępu do Twoich danych.",
+        "subHeadline": "Najpierw proszę autoryzować Clariyu Forms do dostępu do Twoich danych.",
         "loginWith": "Zaloguj się przez {{name}}"
       },
       "webhook": {
@@ -893,7 +893,7 @@
       "telegram": {
         "label": "ID czatu",
         "required": "ID czatu nie może być puste",
-        "footer": "Dodaj <a>@HeyForm_bot</a> do swojej grupy na Telegramie i wpisz <code>/start@HeyForm_bot</code> w grupie. Otrzymasz wtedy wiadomość z ID czatu."
+        "footer": "Dodaj <a>@Clariyu Forms_bot</a> do swojej grupy na Telegramie i wpisz <code>/start@Clariyu Forms_bot</code> w grupie. Otrzymasz wtedy wiadomość z ID czatu."
       },
       "legacyslack": {
         "label": "URL webhooka",
@@ -934,7 +934,7 @@
         },
         "folder": {
           "headline": "Wybierz folder",
-          "footer": "Możesz wybrać folder, w którym umieścisz pliki przesłane z HeyForm."
+          "footer": "Możesz wybrać folder, w którym umieścisz pliki przesłane z Clariyu Forms."
         }
       },
       "googlesheets": {
@@ -1083,7 +1083,7 @@
         "description": "Opis",
         "preview": {
           "headline": "Podgląd",
-          "subHeadline": "HeyForm automatycznie generuje obraz <a>Open Graph</a> dla ciebie. Możesz również <button>wgrać własny obraz</button>.",
+          "subHeadline": "Clariyu Forms automatycznie generuje obraz <a>Open Graph</a> dla ciebie. Możesz również <button>wgrać własny obraz</button>.",
           "uploadTitle": "Wgraj własny obraz Open Graph",
           "uploadDescription": "Zalecany rozmiar: 1200x630 | JPG, PNG."
         }
@@ -1122,7 +1122,7 @@
         "bottomRight": "Dolny prawy róg",
         "transparentBackground": "Przezroczyste tło",
         "code": {
-          "headline": "Dodaj HeyForm do swojej strony internetowej",
+          "headline": "Dodaj Clariyu Forms do swojej strony internetowej",
           "subHeadline": "Wklej poniższy fragment kodu w sekcji body swojej strony internetowej."
         }
       }
@@ -1133,7 +1133,7 @@
         "title": "Ogólne",
         "archive": {
           "headline": "Archiwum zgłoszeń",
-          "subHeadline": "Wyłącz archiwum zgłoszeń, jeśli nie chcesz, aby HeyForm zapisywał Twoje zgłoszenia."
+          "subHeadline": "Wyłącz archiwum zgłoszeń, jeśli nie chcesz, aby Clariyu Forms zapisywał Twoje zgłoszenia."
         },
         "redirect": {
           "headline": "Przekierowanie po zakończeniu",
@@ -1225,7 +1225,7 @@
         },
         "recipients": {
           "headline": "Dodatkowi odbiorcy",
-          "subHeadline": "Wysyłaj odpowiedzi także na te adresy, nawet jeśli nie mają konta HeyForm. Jeden adres w wierszu, maksymalnie {{max}}.",
+          "subHeadline": "Wysyłaj odpowiedzi także na te adresy, nawet jeśli nie mają konta Clariyu Forms. Jeden adres w wierszu, maksymalnie {{max}}.",
           "placeholder": "name@example.com",
           "invalid": "{{email}} nie jest prawidłowym adresem e-mail",
           "tooMany": "Dodaj maksymalnie {{max}} odbiorców"
@@ -1358,7 +1358,7 @@
         "payment": {
           "title": "Płatność",
           "headline": "Połącz ze Stripe",
-          "subHeadline": "<div>Zbieraj i otrzymuj płatności bezpośrednio na swoje konto bankowe za pośrednictwem Stripe.</div><div>Użytkownicy darmowej wersji HeyForm zbierają płatności według stawki <a>5% prowizji HeyForm + opłata transakcyjna Stripe.</a></div><div>Aby usunąć 5% prowizję HeyForm od płatności, uaktualnij do <button>HeyForm Premium</button>.</div>",
+          "subHeadline": "<div>Collect payments with Stripe, paid straight into your bank account.</div>",
           "stripeAccount": "Konto Stripe",
           "revoke": "Cofnij dostęp",
           "price": "Cena",
@@ -1417,7 +1417,7 @@
           "addHiddenField": "Dodaj ukryte pole",
           "updateHiddenField": "Zaktualizuj ukryte pole",
           "name": "Nazwa",
-          "emptyState": "Ukryte pole umożliwia niewidoczne i efektywne zbieranie danych. <a>Przeczytaj więcej <icon /></a>"
+          "emptyState": "Ukryte pole umożliwia niewidoczne i efektywne zbieranie danych."
         },
         "variable": {
           "headline": "Zmienne",
@@ -1427,7 +1427,7 @@
           "type": "Typ",
           "name": "Nazwa",
           "defaultValue": "Domyślna wartość",
-          "emptyState": "Zmienna oblicza ukryte wartości z odpowiedzi. <a>Przeczytaj więcej <icon /></a>"
+          "emptyState": "Zmienna oblicza ukryte wartości z odpowiedzi."
         },
         "rule": {
           "headline": "Zasady",
@@ -1469,7 +1469,7 @@
           "assignment": "Przypisz (=)",
           "navigate": "Skocz do",
           "calculate": "Oblicz",
-          "emptyState": "Logika pozwala formularzom reagować na odpowiedzi. <a>Przeczytaj więcej <icon /></a>"
+          "emptyState": "Logika pozwala formularzom reagować na odpowiedzi."
         }
       },
       "preview": {
@@ -1564,7 +1564,7 @@
     "subHeadline": "Zmiany w ustawieniach konta będą dotyczyć wszystkich Twoich przestrzeni roboczych.",
     "avatar": {
       "headline": "Awatar",
-      "subHeadline": "Gravatar jest domyślnie używany jako Twój awatar HeyForm, możesz tutaj przesłać własny awatar."
+      "subHeadline": "Gravatar jest domyślnie używany jako Twój awatar Clariyu Forms, możesz tutaj przesłać własny awatar."
     },
     "name": "Twoje imię",
     "email": {

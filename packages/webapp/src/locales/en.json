@@ -508,19 +508,19 @@
   "oauth": {
     "title": "Authorize",
     "headline": "Connect with {{name}}",
-    "subHeadline": "Use {{name}} to integrate HeyForm with your favorite apps, like Chat, Email, or SMS.",
+    "subHeadline": "Use {{name}} to integrate Clariyu Forms with your favorite apps, like Chat, Email, or SMS.",
     "would": "{{name}} would like to:",
     "scopes": [
       "Workspace Read",
-      "Retrieve data about all the workspaces in your HeyForm account",
+      "Retrieve data about all the workspaces in your Clariyu Forms account",
       "Project Read",
-      "Retrieve data about all the project in your HeyForm workspace",
+      "Retrieve data about all the project in your Clariyu Forms workspace",
       "Form Read",
-      "Retrieve data about all the forms in your HeyForm project",
+      "Retrieve data about all the forms in your Clariyu Forms project",
       "Submission Read",
       "Retrieve form submissions you collected",
       "Accounts Read",
-      "Retrieve your HeyForm account information"
+      "Retrieve your Clariyu Forms account information"
     ]
   },
   "workspace": {
@@ -636,7 +636,7 @@
       "required": "The email address is not allow to be empty",
       "sentSuccess_one": "{{count}} invite sent",
       "sentSuccess_other": "{{count}} invites sent",
-      "sentSuccessMessage": "Invited members have been notified with email to sign up for HeyForm"
+      "sentSuccessMessage": "Invited members have been notified with email to sign up for Clariyu Forms"
     }
   },
   "settings": {
@@ -649,8 +649,8 @@
     },
     "branding": {
       "title": "Branding",
-      "removeBrandingHeadline": "Remove HeyForm branding",
-      "removeBrandingSubHeadline": "To make HeyForm feel like it's completely owned by your brand, remove the HeyForm Logo in the form footer.",
+      "removeBrandingHeadline": "Remove Clariyu Forms branding",
+      "removeBrandingSubHeadline": "To make Clariyu Forms feel like it's completely owned by your brand, remove the Clariyu Forms Logo in the form footer.",
       "viewBrandKit": "View",
       "logo": {
         "title": "Logo",
@@ -681,7 +681,7 @@
       "unused": "Not used by any form",
       "disconnect": "Disconnect",
       "disconnectHeadline": "Disconnect {{account}}?",
-      "disconnectDescription": "HeyForm will stop using this account and ask {{provider}} to revoke its access. Integrations using it will pause, and their submissions will wait until someone picks another account or connects this one again."
+      "disconnectDescription": "Clariyu Forms will stop using this account and ask {{provider}} to revoke its access. Integrations using it will pause, and their submissions will wait until someone picks another account or connects this one again."
     },
     "exportData": {
       "title": "Export Data",
@@ -724,7 +724,7 @@
         "headline": "Are you sure you want to permanently delete the form: {{name}}?",
         "subHeadline": "Once you confirm the deletion of the form, all data related to the form will be permanently removed."
       },
-      "tip": "You can restore any form deleted within the last 30 days. <a>Read more <icon /></a>"
+      "tip": "You can restore any form deleted within the last 30 days."
     },
     "members": {
       "title": "Members",
@@ -875,8 +875,8 @@
       "submit": "Generate questions"
     },
     "chat": {
-      "title": "HeyForm AI Assistant",
-      "welcome": "Welcome to HeyForm's AI Assistant! This is an innovative feature powered by cutting-edge AI technology, designed to help you create form questions and logics.",
+      "title": "Clariyu Forms AI Assistant",
+      "welcome": "Welcome to Clariyu Forms's AI Assistant! This is an innovative feature powered by cutting-edge AI technology, designed to help you create form questions and logics.",
       "compose": "Ask me anything...",
       "fieldsUpdated": "Your form's questions have been updated.",
       "logicUpdated": "Your form's logic has been updated.",
@@ -964,9 +964,9 @@
       "fileManagement": "File Management",
       "mapFields": {
         "headline": "Map fields",
-        "subHeadline": "Map HeyForm to {{name}} columns. If you change a column on {{name}}, please update it here too, otherwise the integration won't work as expected.",
+        "subHeadline": "Map Clariyu Forms to {{name}} columns. If you change a column on {{name}}, please update it here too, otherwise the integration won't work as expected.",
         "requried": "The map fields is not allowed to be empty",
-        "leftPlaceholder": "Select a HeyForm question",
+        "leftPlaceholder": "Select a Clariyu Forms question",
         "rightPlaceholder": "{{name}} column",
         "requireLeft": "The left side of field {{index}} is not allowed to be empty",
         "requireRight": "The right side of field {{index}} is not allowed to be empty",
@@ -974,7 +974,7 @@
       },
       "authorization": {
         "headline": "Authorization",
-        "subHeadline": "First of all, please authorize HeyForm to access your data.",
+        "subHeadline": "First of all, please authorize Clariyu Forms to access your data.",
         "loginWith": "Login with {{name}}"
       },
       "webhook": {
@@ -984,7 +984,7 @@
       "telegram": {
         "label": "Chat ID",
         "required": "The Chat ID is not allow to be empty",
-        "footer": "Add <a>@HeyForm_bot</a> to your Telegram group, and type <code>/start@HeyForm_bot</code> in the group. You will then receive a message with a Chat ID."
+        "footer": "Add <a>@Clariyu Forms_bot</a> to your Telegram group, and type <code>/start@Clariyu Forms_bot</code> in the group. You will then receive a message with a Chat ID."
       },
       "legacyslack": {
         "label": "Webhook URL",
@@ -1025,7 +1025,7 @@
         },
         "folder": {
           "headline": "Select a folder",
-          "footer": "You can select a folder to place the files uploaded from your HeyForm."
+          "footer": "You can select a folder to place the files uploaded from your Clariyu Forms."
         }
       },
       "googlesheets": {
@@ -1138,7 +1138,7 @@
       "auth": {
         "apiKey": "API key",
         "apiKeySaved": "A key is saved ({{hint}}). Leave this blank to keep it.",
-        "connectDescription": "Connect your {{name}} account so HeyForm can send submissions to it.",
+        "connectDescription": "Connect your {{name}} account so Clariyu Forms can send submissions to it.",
         "connectAccount": "Connect {{name}} account",
         "reconnect": "Reconnect",
         "reconnectAccount": "Reconnect {{name}} account",
@@ -1187,7 +1187,7 @@
             },
             "sheet": {
               "label": "Tab",
-              "description": "Row 1 holds the column headers; HeyForm adds one for each new question.",
+              "description": "Row 1 holds the column headers; Clariyu Forms adds one for each new question.",
               "placeholder": "First tab"
             }
           }
@@ -1210,7 +1210,7 @@
         },
         "email": {
           "title": "Share via email",
-          "subject": "Cold you take a moment to fill in this heyform?",
+          "subject": "Could you take a moment to fill in this form?",
           "body": "We would really appreciate it if you filled in this form: {{url}}. Thank you."
         },
         "useCustomDomain": "Use custom domain"
@@ -1222,7 +1222,7 @@
         "description": "Description",
         "preview": {
           "headline": "Preview",
-          "subHeadline": "HeyForm automatically generates an <a>Open Graph</a> image for you. You can also <button>upload your own image</button>.",
+          "subHeadline": "Clariyu Forms automatically generates an <a>Open Graph</a> image for you. You can also <button>upload your own image</button>.",
           "uploadTitle": "Upload your own Open Graph image",
           "uploadDescription": "Recommended size: 1200x630 | JPG, PNG."
         }
@@ -1261,7 +1261,7 @@
         "bottomRight": "Bottom right corner",
         "transparentBackground": "Transparent background",
         "code": {
-          "headline": "Add HeyForm to your website",
+          "headline": "Add Clariyu Forms to your website",
           "subHeadline": "Paste the following code snippet in the body section of your website."
         }
       }
@@ -1272,7 +1272,7 @@
         "title": "General",
         "archive": {
           "headline": "Submission archive",
-          "subHeadline": "Turn off the submission archive if you prefer HeyForm not to save your submissions."
+          "subHeadline": "Turn off the submission archive if you prefer Clariyu Forms not to save your submissions."
         },
         "redirect": {
           "headline": "Redirect on completion",
@@ -1368,7 +1368,7 @@
         },
         "recipients": {
           "headline": "Additional recipients",
-          "subHeadline": "Also email submissions to these addresses, even if they have no HeyForm account. One address per line, up to {{max}}.",
+          "subHeadline": "Also email submissions to these addresses, even if they have no Clariyu Forms account. One address per line, up to {{max}}.",
           "placeholder": "name@example.com",
           "invalid": "{{email}} is not a valid email address",
           "tooMany": "Add at most {{max}} recipients"
@@ -1515,7 +1515,7 @@
         "payment": {
           "title": "Payment",
           "headline": "Connect with stripe",
-          "subHeadline": "<div>Collect and receive payments directly on your bank account provided by Stripe.</div><div>Free HeyForm users collect payments at the the rate of <a>5% HeyForm commission + Stripe transaction fee.</a></div><div>To remove the 5% HeyForm commission on payments, upgrade to <button>HeyForm Premium</button>.</div>",
+          "subHeadline": "<div>Collect payments with Stripe, paid straight into your bank account.</div>",
           "stripeAccount": "Stripe account",
           "revoke": "Revoke",
           "price": "Price",
@@ -1578,7 +1578,7 @@
           "subHeadline": "Hidden fields enable you to track subjects under investigation. They remain invisible to anyone filling out the form, yet allow for the efficient collection and utilization of data.",
           "addHiddenField": "Add hidden field",
           "updateHiddenField": "Update hidden field",
-          "emptyState": "Hidden field allows invisible efficient data collection. <a>Read more <icon /></a>",
+          "emptyState": "Hidden field allows invisible efficient data collection.",
           "name": "Name"
         },
         "variable": {
@@ -1586,7 +1586,7 @@
           "subHeadline": "A form variable represents a hidden calculated value based on the responses from your respondents in your form. For example, it can be used to calculate the score of a quiz.",
           "addVariable": "Add variable",
           "updateVariable": "Update variable",
-          "emptyState": "Variable calculates hidden values from responses. <a>Read more <icon /></a>",
+          "emptyState": "Variable calculates hidden values from responses.",
           "type": "Type",
           "name": "Name",
           "defaultValue": "Default value"
@@ -1601,7 +1601,7 @@
           "when": "When",
           "then": "Then",
           "deleteRule": "Delete rule",
-          "emptyState": "Logic enables forms to react to responses. <a>Read more <icon /></a>",
+          "emptyState": "Logic enables forms to react to responses.",
           "singleRule": "1 rule has been set",
           "multipleRules": "{{count}} rules have been set",
           "redirect": "Redirect on completion",
@@ -1756,7 +1756,7 @@
     "subHeadline": "Changes to account settings will apply to all of your workspaces.",
     "avatar": {
       "headline": "Avatar",
-      "subHeadline": "Gravatar is used by default as your HeyForm avatar, you can upload your custom avatar here."
+      "subHeadline": "Gravatar is used by default as your Clariyu Forms avatar, you can upload your custom avatar here."
     },
     "name": "Your name",
     "managedBy": "Managed by {{provider}}. Changes there show up the next time you sign in.",

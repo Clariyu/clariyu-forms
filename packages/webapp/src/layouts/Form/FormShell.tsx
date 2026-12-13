@@ -219,7 +219,7 @@ export const FormShell: FC<ComponentProps> = ({ children }) => {
           label: t('form.suspend.contactUs')
         },
         onConfirm() {
-          window.location.href = 'https://heyform.net/f/E4MKK2hx'
+          window.location.href = 'mailto:hello@clariyu.com'
         }
       })
     }

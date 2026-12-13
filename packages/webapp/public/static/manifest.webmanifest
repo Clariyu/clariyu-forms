@@ -1,7 +1,7 @@
 {
-  "name": "HeyForm",
-  "short_name": "HeyForm",
-  "description": "Use HeyForm to create beautiful, interactive free online forms.",
+  "name": "Clariyu Forms",
+  "short_name": "Clariyu Forms",
+  "description": "Clariyu's forms and surveys.",
   "icons": [
     {
       "purpose": "maskable",

@@ -46,7 +46,7 @@ export default function WorkspaceSettings() {
 
             <div className="flex-1">
               <WorkspaceGeneral />
-              <WorkspaceBranding />
+              {false && <WorkspaceBranding />}
               <WorkspaceConnectedAccounts />
               <WorkspaceDeletion />
             </div>
