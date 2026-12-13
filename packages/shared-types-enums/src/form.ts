@@ -239,6 +239,8 @@ export interface FormTheme {
   backgroundColor?: string
   backgroundImage?: string
   backgroundBrightness?: number
+  // Clariyu: blur on the background image, in pixels (0 to 20)
+  backgroundBlur?: number
   logo?: string
 
   // Custom CSS

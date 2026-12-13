@@ -103,3 +103,32 @@ test(
 test('renders supported background images', testRendersSupportedBackgroundImages)
 test('omits background image rule injection', testOmitsBackgroundImageRuleInjection)
 test('replaces unsafe theme color values', testReplacesUnsafeThemeColorValues)
+
+function testBlursTheBackgroundImage() {
+  const image = 'https://form.clariyu.com/static/upload/bg.png'
+
+  const blurred = getThemeStyle(getTheme({ backgroundImage: image, backgroundBlur: 8 }))
+  assert.match(blurred, /filter: blur\(8px\);/)
+  assert.match(blurred, /transform: scale\(1\.053\);/)
+
+  // capped at 20, never negative, ignored without an image or at 0
+  assert.match(
+    getThemeStyle(getTheme({ backgroundImage: image, backgroundBlur: 99 })),
+    /blur\(20px\)/
+  )
+  assert.doesNotMatch(
+    getThemeStyle(getTheme({ backgroundImage: image, backgroundBlur: -5 })),
+    /filter: blur/
+  )
+  assert.doesNotMatch(
+    getThemeStyle(getTheme({ backgroundImage: image, backgroundBlur: 0 })),
+    /filter: blur/
+  )
+  assert.doesNotMatch(getThemeStyle(getTheme({ backgroundBlur: 8 })), /filter: blur/)
+  assert.doesNotMatch(
+    getThemeStyle(getTheme({ backgroundImage: image, backgroundBlur: '8px;}body{x' as any })),
+    /body\{x/
+  )
+}
+
+test('blurs the background image', testBlursTheBackgroundImage)

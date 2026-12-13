@@ -435,6 +435,7 @@ export class RestApiService {
       'backgroundColor',
       'backgroundImage',
       'backgroundBrightness',
+      'backgroundBlur',
       'customCSS'
     ]
     for (const [key, value] of Object.entries(theme)) {
@@ -442,8 +443,10 @@ export class RestApiService {
         !allowed.includes(key) ||
         (key === 'backgroundBrightness'
           ? typeof value !== 'number' || !Number.isFinite(value) || value < -100 || value > 100
-          : typeof value !== 'string' ||
-            !(key === 'customCSS' ? isSafeCustomCSS(value) : isSafeCSSValue(value)))
+          : key === 'backgroundBlur'
+            ? typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 20
+            : typeof value !== 'string' ||
+              !(key === 'customCSS' ? isSafeCustomCSS(value) : isSafeCSSValue(value)))
       )
         throw new BadRequestException('Invalid theme property: ' + key)
     }

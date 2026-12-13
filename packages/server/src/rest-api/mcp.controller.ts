@@ -204,7 +204,7 @@ const TOOLS: McpTool[] = [
   {
     name: 'update_form_theme',
     description:
-      'Update form theme: fontFamily, questionTextColor, answerTextColor, buttonBackground, buttonTextColor, backgroundColor, backgroundImage, backgroundBrightness, customCSS.',
+      'Update form theme: fontFamily, questionTextColor, answerTextColor, buttonBackground, buttonTextColor, backgroundColor, backgroundImage, backgroundBrightness, backgroundBlur, customCSS.',
     input: {
       formId,
       theme: z.record(z.string(), z.any()).describe('Theme properties'),

@@ -841,6 +841,12 @@ export class FormThemeInput {
   @Max(100)
   backgroundBrightness?: number
 
+  // Clariyu: blur on the background image, in pixels
+  @Field({ nullable: true })
+  @Min(0)
+  @Max(20)
+  backgroundBlur?: number
+
   @Field({ nullable: true })
   customCSS?: string
 }

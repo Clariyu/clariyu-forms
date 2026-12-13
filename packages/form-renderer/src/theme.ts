@@ -204,6 +204,22 @@ function getBackgroundImageStyle(backgroundImage?: string): string {
   return `background-image: ${safeBackgroundImage};`
 }
 
+// Clariyu: the Design panel's Blur slider. Blurs the background image (and its brightness tint) and zooms it in a
+// little so the soft edges blur leaves stay off screen.
+export function getBackgroundBlurStyle(theme: FormTheme): string {
+  const blur = Math.min(20, Math.max(0, Math.round(Number(theme.backgroundBlur) || 0)))
+
+  if (!theme.backgroundImage || blur === 0) {
+    return ''
+  }
+
+  return `
+    .heyform-theme-background {
+      filter: blur(${blur}px);
+      transform: scale(${(1 + blur / 150).toFixed(3)});
+    }`
+}
+
 export function getThemeStyle(theme: FormTheme, query?: Record<string, any>): string {
   theme = getTheme(theme)
 
@@ -288,6 +304,8 @@ export function getThemeStyle(theme: FormTheme, query?: Record<string, any>): st
     }`
       : ''
   }
+
+  ${getBackgroundBlurStyle(theme)}
   `
 }
 

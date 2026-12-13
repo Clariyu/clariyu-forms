@@ -9,7 +9,16 @@ import { FormService } from '@/services'
 import { nextTick, useParam } from '@/utils'
 import { helper } from '@heyform-inc/utils'
 
-import { Button, ColorPicker, Form, ImagePicker, Input, Select, useToast } from '@/components'
+import {
+  Button,
+  ColorPicker,
+  Form,
+  ImagePicker,
+  Input,
+  Select,
+  Slider,
+  useToast
+} from '@/components'
 import { useFormStore } from '@/store'
 
 import ImageBrightness, { ImageBrightnessProps } from '../Question/ImageBrightness'
@@ -33,6 +42,23 @@ export const BackgroundImage: FC<Pick<ImageBrightnessProps, 'value' | 'onChange'
           {t('components.remove')}
         </Button.Ghost>
       )}
+    </div>
+  )
+}
+
+// Clariyu: blur on the background image, in pixels (0 = sharp)
+export const BackgroundBlur: FC<Pick<ImageBrightnessProps, 'value' | 'onChange'>> = ({
+  value,
+  onChange
+}) => {
+  const { t } = useTranslation()
+
+  return (
+    <div>
+      <div className="mb-1 text-sm/6">
+        {String(t('form.builder.design.customize.blur', { defaultValue: 'Blur' }))}
+      </div>
+      <Slider min={0} max={20} value={value ?? 0} onChange={onChange} />
     </div>
   )
 }
@@ -116,9 +142,11 @@ export default function Customize() {
   function handleValuesChange(_: AnyMap, theme: FormTheme) {
     if (helper.isEmpty(theme.backgroundImage)) {
       theme.backgroundBrightness = 0
+      theme.backgroundBlur = 0
 
       nextTick(() => {
         rcForm.setFieldValue('backgroundBrightness', 0)
+        rcForm.setFieldValue('backgroundBlur', 0)
       })
     }
 
@@ -251,6 +279,9 @@ export default function Customize() {
           <div className="border-accent-light border-t pt-4">
             <Form.Item name="backgroundBrightness">
               <ImageBrightness imageURL={themeSettings?.theme?.backgroundImage} />
+            </Form.Item>
+            <Form.Item name="backgroundBlur" className="mt-4">
+              <BackgroundBlur />
             </Form.Item>
           </div>
         )}
