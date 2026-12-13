@@ -122,8 +122,36 @@ async function testRebuildsReportsSavedBeforeOtherWasCounted() {
   assert.strictEqual(await rebuildsReport(fields, current), false)
 }
 
+// Each choice: times ranked, the sum of its positions and points (top of N = N, unranked = 0).
+// A skipped optional ranking ([]) isn't a response.
+async function testTotalsRankings() {
+  const rank = {
+    id: 'rank',
+    kind: FieldKindEnum.RANKING,
+    properties: {
+      rankCount: 2,
+      choices: [...choices, { id: 'writer', label: 'Writer' }]
+    }
+  }
+  const chooses = await generate(
+    [rank],
+    [
+      [answer('rank', rank.kind, ['producer', 'motion'])],
+      [answer('rank', rank.kind, ['producer', 'writer'])],
+      [answer('rank', rank.kind, [])]
+    ]
+  )
+
+  assert.deepStrictEqual(chooses.rank, [
+    { id: 'motion', count: 1, positionTotal: 2, points: 1 },
+    { id: 'producer', count: 2, positionTotal: 2, points: 4 },
+    { id: 'writer', count: 1, positionTotal: 2, points: 1 }
+  ])
+}
+
 async function run() {
   await testCountsOtherAnswersBesideOptions()
+  await testTotalsRankings()
   await testRebuildsReportsSavedBeforeOtherWasCounted()
 }
 

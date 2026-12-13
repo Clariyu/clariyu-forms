@@ -132,6 +132,9 @@ export interface Property {
   badge?: ChoiceBadgeEnum // default is ChoiceBadgeEnum.LETTER
   verticalAlignment?: boolean
 
+  // Ranking: how many choices a respondent puts in order. Unset (or more than the choices) means all.
+  rankCount?: number
+
   // Only for group
   fields?: FormField[]
 

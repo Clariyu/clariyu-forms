@@ -71,6 +71,14 @@ export const ReportList: FC<ReportListProps> = ({ isHideFieldEnabled }) => {
             }
           }
 
+          // Each choice's ranking totals, under the choice's current label
+          if (field.kind === FieldKindEnum.RANKING) {
+            row.chooses = (field.properties?.choices || []).map(choice => ({
+              ...row.chooses?.find((row: any) => row.id === choice.id),
+              ...choice
+            }))
+          }
+
           if (helper.isEmpty(row.chooses)) {
             row.chooses = []
           }

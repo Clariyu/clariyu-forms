@@ -9,6 +9,7 @@ import MultipleChoiceSettings from './MultipleChoice'
 import OpinionScaleSettings from './OpinionScale'
 import PaymentSettings from './Payment'
 import PhoneNumberSettings from './PhoneNumber'
+import RankingSettings from './Ranking'
 import RatingSettings from './Rating'
 import RequiredSettings, { RequiredSettingsProps } from './Required'
 import StatementSettings from './Statement'
@@ -25,6 +26,9 @@ const Settings = ({ field }: RequiredSettingsProps) => {
       case FieldKindEnum.MULTIPLE_CHOICE:
       case FieldKindEnum.PICTURE_CHOICE:
         return <MultipleChoiceSettings field={field} />
+
+      case FieldKindEnum.RANKING:
+        return <RankingSettings field={field} />
 
       case FieldKindEnum.OPINION_SCALE:
         return <OpinionScaleSettings field={field} />

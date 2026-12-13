@@ -18,7 +18,8 @@ import {
   choiceMatrixAnswerText,
   choiceMatrixAnswers,
   htmlUtils,
-  otherChoiceText
+  otherChoiceText,
+  rankingChoices
 } from '@heyform-inc/answer-utils'
 import { helper } from '@heyform-inc/utils'
 
@@ -293,6 +294,35 @@ const MultipleChoiceItem: FC<SubmissionCellProps> = ({ answer, field, isTableCel
   )
 }
 
+// "1. Fishing", "2. Cooking"... in the respondent's order, against the question's current choices
+const RankingItem: FC<SubmissionCellProps> = ({ answer, field, isTableCell }) => {
+  if (answer.kind !== field.kind || !helper.isArray(answer.value)) {
+    return null
+  }
+
+  const ranked = rankingChoices({ value: answer.value, properties: field.properties })
+
+  if (ranked.length < 1) {
+    return null
+  }
+
+  return (
+    <div className={cn('flex', isTableCell ? 'gap-x-2 overflow-hidden py-2' : 'flex-wrap gap-2')}>
+      {ranked.map((row, index) => (
+        <Badge
+          key={row.id}
+          color="zinc"
+          className={cn('text-primary', {
+            'text-nowrap': isTableCell
+          })}
+        >
+          {index + 1}. {row.label}
+        </Badge>
+      ))}
+    </div>
+  )
+}
+
 const YesNoItem: FC<SubmissionCellProps> = ({ answer, field, isTableCell }) => {
   const choices = field.properties?.choices as Choice[]
 
@@ -468,6 +498,9 @@ export default function SubmissionCell(props: SubmissionCellProps) {
     case FieldKindEnum.MULTIPLE_CHOICE:
     case FieldKindEnum.PICTURE_CHOICE:
       return <MultipleChoiceItem {...props} />
+
+    case FieldKindEnum.RANKING:
+      return <RankingItem {...props} />
 
     case FieldKindEnum.YES_NO:
       return <YesNoItem {...props} />

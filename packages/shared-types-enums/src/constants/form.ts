@@ -17,6 +17,7 @@ export const QUESTION_FIELD_KINDS = [
   FieldKindEnum.YES_NO,
   FieldKindEnum.MULTIPLE_CHOICE,
   FieldKindEnum.PICTURE_CHOICE,
+  FieldKindEnum.RANKING,
 
   // File
   FieldKindEnum.FILE_UPLOAD,

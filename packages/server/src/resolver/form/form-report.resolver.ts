@@ -16,6 +16,7 @@ const EXCLUDE_KINDS = [
   FieldKindEnum.YES_NO,
   FieldKindEnum.MULTIPLE_CHOICE,
   FieldKindEnum.PICTURE_CHOICE,
+  FieldKindEnum.RANKING,
   FieldKindEnum.LEGAL_TERMS,
 
   FieldKindEnum.RATING,

@@ -129,6 +129,8 @@ function near(kind: string, r: () => number): any {
         value: [['c1'], ['c1', 'c1'], [], ['c2'], g()][Math.floor(r() * 5)],
         ...(r() < 0.6 ? { other: r() < 0.5 ? s() : g() } : {})
       }
+    case FieldKindEnum.RANKING:
+      return [['c2', 'c1'], ['c1', 'c1'], [], ['gone', 'c2'], [g()], g()][Math.floor(r() * 6)]
     case FieldKindEnum.INPUT_TABLE:
       return [{ col1: r() < 0.5 ? s() : g(), col2: r() < 0.5 ? s() : g() }]
     case FieldKindEnum.FILE_UPLOAD:
@@ -153,6 +155,7 @@ const choices = [
 const P: Record<string, any> = {
   [FieldKindEnum.MULTIPLE_CHOICE]: { choices, allowOther: true, allowMultiple: true },
   [FieldKindEnum.PICTURE_CHOICE]: { choices, allowMultiple: false },
+  [FieldKindEnum.RANKING]: { choices, rankCount: 2 },
   [FieldKindEnum.YES_NO]: {
     choices: [
       { id: 'y', label: 'Yes' },
@@ -178,6 +181,7 @@ const KINDS = [
   FieldKindEnum.YES_NO,
   FieldKindEnum.MULTIPLE_CHOICE,
   FieldKindEnum.PICTURE_CHOICE,
+  FieldKindEnum.RANKING,
   FieldKindEnum.FILE_UPLOAD,
   FieldKindEnum.RATING,
   FieldKindEnum.OPINION_SCALE,
@@ -275,6 +279,7 @@ const STORED_TYPES: Record<string, string[]> = {
   [FieldKindEnum.OPINION_SCALE]: ['number', 'string'],
   [FieldKindEnum.MULTIPLE_CHOICE]: ['object'],
   [FieldKindEnum.PICTURE_CHOICE]: ['object'],
+  [FieldKindEnum.RANKING]: ['array'],
   [FieldKindEnum.FILE_UPLOAD]: ['string', 'object'],
   [FieldKindEnum.LEGAL_TERMS]: ['boolean', 'string'],
   [FieldKindEnum.DATE_RANGE]: ['object', 'string'],

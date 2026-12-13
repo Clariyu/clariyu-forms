@@ -65,6 +65,7 @@ const propertiesSchema = z.preprocess(
       choiceStyle: optionalString,
       other: optionalString,
       numberPreRow: optionalNumber,
+      rankCount: optionalNumber,
       shape: optionalString,
       total: optionalNumber,
       start: optionalNumber,

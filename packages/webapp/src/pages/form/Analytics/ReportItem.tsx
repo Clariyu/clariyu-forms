@@ -1,4 +1,8 @@
-import { CHOICE_FIELD_KINDS, RATING_FIELD_KINDS } from '@heyform-inc/shared-types-enums'
+import {
+  CHOICE_FIELD_KINDS,
+  FieldKindEnum,
+  RATING_FIELD_KINDS
+} from '@heyform-inc/shared-types-enums'
 import { IconChevronDown, IconChevronRight } from '@tabler/icons-react'
 import { FC, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -120,6 +124,51 @@ const Ratings: FC<RatingsProps> = ({ length, chooses }) => {
   )
 }
 
+// Choices ordered by points: the top of each ranking of N earns N, the last earns 1 and a choice
+// left out earns 0, so "top 5 of 13" questions compare every choice. The bar is the share of the
+// leader's points; the text gives the choice's average position among those who ranked it.
+const Rankings: FC<ChoicesProps> = ({ chooses }) => {
+  const { t } = useTranslation()
+
+  const rows = useMemo(
+    () =>
+      chooses
+        .map(row => ({
+          ...row,
+          points: row.points || 0,
+          average: row.count > 0 ? Math.round((row.positionTotal / row.count) * 10) / 10 : 0
+        }))
+        .sort((a, b) => b.points - a.points || a.average - b.average),
+    [chooses]
+  )
+  const max = Math.max(...rows.map(row => row.points), 1)
+
+  return (
+    <div className="heyform-report-chart">
+      {rows.map((row, index) => (
+        <div key={row.id} className="heyform-report-chart-item">
+          <div
+            className="heyform-report-chart-background"
+            style={{
+              width: `${toFixed((row.points * 100) / max)}%`
+            }}
+          />
+          <div className="heyform-report-chart-content">
+            <span className="heyform-report-chart-percent">
+              {index + 1}. {row.label}
+            </span>
+            <span className="heyform-report-chart-count">
+              {row.count > 0
+                ? t('form.analytics.report.ranking', { count: row.count, average: row.average })
+                : t('form.analytics.report.notRanked')}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const FormReportItem: FC<FormReportItemProps> = ({ index, response, isHideFieldEnabled }) => {
   const { t } = useTranslation()
 
@@ -127,6 +176,7 @@ const FormReportItem: FC<FormReportItemProps> = ({ index, response, isHideFieldE
 
   const isChoices = useMemo(() => CHOICE_FIELD_KINDS.includes(response.kind), [response.kind])
   const isRating = useMemo(() => RATING_FIELD_KINDS.includes(response.kind), [response.kind])
+  const isRanking = response.kind === FieldKindEnum.RANKING
 
   const isHided = useMemo(
     () => isHideFieldEnabled && form?.customReport?.hiddenFields?.includes(response.id),
@@ -138,10 +188,12 @@ const FormReportItem: FC<FormReportItemProps> = ({ index, response, isHideFieldE
       return <Choices fieldId={response.id} chooses={response.chooses} />
     } else if (isRating) {
       return <Ratings length={response.properties?.total} chooses={response.chooses} />
+    } else if (isRanking) {
+      return <Rankings chooses={response.chooses} />
     } else {
       return <FormReportSubmissions response={response} />
     }
-  }, [isChoices, isRating, response])
+  }, [isChoices, isRating, isRanking, response])
 
   return (
     <li className="heyform-report-item">

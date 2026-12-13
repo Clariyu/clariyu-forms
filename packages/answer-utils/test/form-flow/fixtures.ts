@@ -166,6 +166,10 @@ export const AttackForm: TestForm = {
       allowOther: true,
       allowMultiple: true
     }),
+    question('ranking', FieldKindEnum.RANKING, {
+      choices: choices('c1', 'c2', 'c3'),
+      rankCount: 2
+    }),
     question('date', FieldKindEnum.DATE, { format: 'YYYY-MM-DD' }),
     question('date_range', FieldKindEnum.DATE_RANGE, { format: 'YYYY-MM-DD' }),
     question('full_name', FieldKindEnum.FULL_NAME),
@@ -191,6 +195,7 @@ export const StoredTypes: Partial<Record<FieldKindEnum, string[]>> = {
   [FieldKindEnum.OPINION_SCALE]: ['number', 'string'],
   [FieldKindEnum.MULTIPLE_CHOICE]: ['object'],
   [FieldKindEnum.PICTURE_CHOICE]: ['object'],
+  [FieldKindEnum.RANKING]: ['array'],
   [FieldKindEnum.FILE_UPLOAD]: ['string', 'object'],
   [FieldKindEnum.LEGAL_TERMS]: ['boolean', 'string'],
   [FieldKindEnum.DATE_RANGE]: ['object', 'string'],

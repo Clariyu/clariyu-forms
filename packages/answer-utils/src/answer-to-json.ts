@@ -2,6 +2,7 @@ import { Answer, FieldKindEnum } from '@heyform-inc/shared-types-enums'
 
 import parser from './answer-parser'
 import { choiceMatrixAnswerText } from './choice-matrix'
+import { rankingAnswerText, rankingChoices } from './ranking'
 
 interface AnswersToJsonOptions {
   plain?: boolean
@@ -43,6 +44,11 @@ function parseJsonAnswer(answer: Answer, plain = false): any {
     case FieldKindEnum.MULTIPLE_CHOICE:
     case FieldKindEnum.PICTURE_CHOICE:
       value = parser.multipleChoice(answer)
+      break
+
+    case FieldKindEnum.RANKING:
+      // Labels best first; the numbered text when plain
+      value = plain ? rankingAnswerText(answer) : rankingChoices(answer).map(choice => choice.label)
       break
 
     case FieldKindEnum.FULL_NAME:

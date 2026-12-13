@@ -125,6 +125,17 @@ export function getPropertiesFromKind(properties: Property, newKind: FieldKindEn
       }
       break
 
+    case FieldKindEnum.RANKING:
+      // A ranking has no "Other" and orders the choices it already has
+      props.allowOther = false
+      if (!helper.isArray(props.choices)) {
+        props.choices = [
+          { id: nanoid(12), label: '' },
+          { id: nanoid(12), label: '' }
+        ]
+      }
+      break
+
     case FieldKindEnum.RATING:
       if (!props.total) {
         props.total = 5
@@ -237,6 +248,10 @@ export function getFieldFromKind(kind: FieldKindEnum | string): FormFieldType {
           label: ''
         }
       ]
+      break
+
+    case FieldKindEnum.RANKING:
+      field.properties = getPropertiesFromKind(field.properties!, kind)
       break
 
     case FieldKindEnum.RATING:

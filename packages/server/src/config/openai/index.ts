@@ -2,7 +2,7 @@ const FORM_INTERFACES = `
 Field kind values:
 - group, welcome, thank_you, statement
 - short_text, long_text, number, yes_no
-- multiple_choice, picture_choice, file_upload
+- multiple_choice, picture_choice, ranking, file_upload
 - opinion_scale, rating, date, date_range, time
 - input_table, choice_matrix, payment, full_name, address, email, url
 - phone_number, country_selector, signature, legal_terms
@@ -29,9 +29,11 @@ Properties may contain only these keys, when relevant to the field kind:
   allowTime, use12Hours, redirectOnCompletion: booleans
 - buttonText, badge, choiceStyle, other, shape, leftLabel, centerLabel, rightLabel,
   defaultCountryCode, currency, format, sourceUrl, buttonLinkUrl, redirectUrl: strings
-- numberPreRow, total, start, score, redirectDelay: numbers
+- numberPreRow, total, start, score, redirectDelay, rankCount: numbers
 - choices: [{"id":"unique id","label":"Choice text"}], optionally image/color (string),
   score (number), isExpected (boolean)
+- ranking uses choices like multiple_choice; rankCount is how many of them to put in order
+  (leave it out to rank them all)
 - tableColumns: [{"id":"unique id","label":"Column text","type":"text","required":false}]
 - choice_matrix requires matrixRows (at least one) and matrixColumns (at least two),
   both arrays of {"id":"unique id","label":"Display text"}

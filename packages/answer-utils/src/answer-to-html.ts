@@ -4,6 +4,7 @@ import parser from './answer-parser'
 import { choiceMatrixAnswerText } from './choice-matrix'
 import { escapeHtmlText } from './escape-html'
 import { htmlToText } from './helper'
+import { rankingAnswerText } from './ranking'
 
 export function answersToHtml(answers: Answer[]): string {
   const html = answers
@@ -48,6 +49,10 @@ function parseHtmlAnswer(answer: Answer): string {
       case FieldKindEnum.MULTIPLE_CHOICE:
       case FieldKindEnum.PICTURE_CHOICE:
         value = parser.multipleChoice(answer)
+        break
+
+      case FieldKindEnum.RANKING:
+        value = rankingAnswerText(answer)
         break
 
       case FieldKindEnum.FULL_NAME:

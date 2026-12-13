@@ -123,6 +123,27 @@ export class FormReportService {
             }
             break
 
+          case FieldKindEnum.RANKING: {
+            // Per choice: how often it was ranked, the sum of its positions (1 = best) and points,
+            // where the top of a ranking of N earns N and the last earns 1. Unranked choices earn 0,
+            // so a "top 5 of 13" question still compares every choice fairly.
+            const ranked: unknown[] = helper.isArray(answer.value) ? answer.value : []
+            const size = ranked.length
+
+            response.chooses = (field.properties?.choices || []).map(choice => {
+              const prev: any = response.chooses.find((row: any) => row.id === choice.id) || {}
+              const position = ranked.indexOf(choice.id) + 1
+
+              return {
+                id: choice.id,
+                count: (prev.count ?? 0) + (position > 0 ? 1 : 0),
+                positionTotal: (prev.positionTotal ?? 0) + position,
+                points: (prev.points ?? 0) + (position > 0 ? size - position + 1 : 0)
+              } as any
+            })
+            break
+          }
+
           case FieldKindEnum.OPINION_SCALE:
           case FieldKindEnum.RATING:
             const value = Number(answer.value)

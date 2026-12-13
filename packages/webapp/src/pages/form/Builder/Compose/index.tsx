@@ -104,6 +104,7 @@ const Fields: FC = () => {
       )
 
     case FieldKindEnum.MULTIPLE_CHOICE:
+    case FieldKindEnum.RANKING:
       return (
         <MultipleChoice
           key={field.id}

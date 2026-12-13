@@ -61,7 +61,7 @@ export function fieldValuesToAnswers(
         value = {
           value: []
         }
-      } else if (rule.kind === FieldKindEnum.CHOICE_MATRIX) {
+      } else if (rule.kind === FieldKindEnum.CHOICE_MATRIX || rule.kind === FieldKindEnum.RANKING) {
         value = []
       } else {
         value = ''

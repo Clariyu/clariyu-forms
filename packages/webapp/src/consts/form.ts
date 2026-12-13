@@ -1,5 +1,11 @@
 import { FieldKindEnum, FieldLayoutAlignEnum } from '@heyform-inc/shared-types-enums'
-import { IconCalendar, IconEyeOff, IconVariable, IconWorld } from '@tabler/icons-react'
+import {
+  IconCalendar,
+  IconEyeOff,
+  IconListNumbers,
+  IconVariable,
+  IconWorld
+} from '@tabler/icons-react'
 
 import IconAddress from '@/assets/address.svg?react'
 import IconCountry from '@/assets/country.svg?react'
@@ -109,6 +115,13 @@ export const STANDARD_FIELD_CONFIGS = [
     kind: FieldKindEnum.PICTURE_CHOICE,
     icon: IconPictureChoice,
     label: 'form.builder.question.pictureChoice',
+    textColor: '#b91c1c',
+    backgroundColor: '#fee2e2'
+  },
+  {
+    kind: FieldKindEnum.RANKING,
+    icon: IconListNumbers,
+    label: 'form.builder.question.ranking',
     textColor: '#b91c1c',
     backgroundColor: '#fee2e2'
   },
@@ -302,7 +315,12 @@ export const BLOCK_GROUPS = [
   [
     {
       name: 'form.builder.question.choices',
-      list: [FieldKindEnum.MULTIPLE_CHOICE, FieldKindEnum.PICTURE_CHOICE, FieldKindEnum.YES_NO]
+      list: [
+        FieldKindEnum.MULTIPLE_CHOICE,
+        FieldKindEnum.PICTURE_CHOICE,
+        FieldKindEnum.RANKING,
+        FieldKindEnum.YES_NO
+      ]
     },
     {
       name: 'form.builder.question.rating',

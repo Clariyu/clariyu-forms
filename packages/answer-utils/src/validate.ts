@@ -5,6 +5,7 @@ import { helper, type } from '@heyform-inc/utils'
 import dayjs from './dayjs'
 import { FieldsToValidateRules, fieldsToValidateRules } from './fields-to-validate-rules'
 import { isDate, isMobilePhone } from './helper'
+import { getRankCount } from './ranking'
 
 export interface ValidateErrorResponse {
   id: string
@@ -70,6 +71,10 @@ export function validate(rule: FieldsToValidateRules, value: AnswerValue): void 
     case FieldKindEnum.MULTIPLE_CHOICE:
     case FieldKindEnum.PICTURE_CHOICE:
       validateMultipleChoice(rule, value)
+      break
+
+    case FieldKindEnum.RANKING:
+      validateRanking(rule, value)
       break
 
     case FieldKindEnum.RATING:
@@ -345,6 +350,36 @@ function validateMultipleChoice(rule: FieldsToValidateRules, value: AnswerValue)
       kind: rule.kind,
       title: rule.title,
       message: 'Cannot select non-specified choices'
+    })
+  }
+}
+
+// An ordered list of choice ids, best first, each at most once. A required question needs
+// exactly getRankCount() of them; an optional one may stop early.
+function validateRanking(rule: FieldsToValidateRules, value: AnswerValue) {
+  const choices = rule.choices || []
+  const count = getRankCount(rule.properties)
+
+  if (
+    !helper.isArray(value) ||
+    value.some((id: unknown) => !helper.isString(id) || !choices.includes(id as string)) ||
+    new Set(value).size !== value.length ||
+    value.length > count
+  ) {
+    throw new ValidateError({
+      id: rule.id,
+      kind: rule.kind,
+      title: rule.title,
+      message: 'Cannot rank non-specified choices'
+    })
+  }
+
+  if (rule.required && value.length < count) {
+    throw new ValidateError({
+      id: rule.id,
+      kind: rule.kind,
+      title: rule.title,
+      message: 'This field is required'
     })
   }
 }

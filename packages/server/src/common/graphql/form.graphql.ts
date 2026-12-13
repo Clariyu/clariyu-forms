@@ -127,6 +127,9 @@ class SharedPropertyInput {
   choices?: Choice[]
 
   @Field({ nullable: true })
+  rankCount?: number
+
+  @Field({ nullable: true })
   randomize?: boolean
 
   @Field({ nullable: true })
@@ -912,6 +915,9 @@ export class PropertyType {
 
   @Field(type => [ChoiceType], { nullable: true })
   choices?: Choice[]
+
+  @Field({ nullable: true })
+  rankCount?: number
 
   @Field({ nullable: true })
   other?: string

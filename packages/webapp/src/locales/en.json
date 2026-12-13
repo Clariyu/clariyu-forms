@@ -913,7 +913,10 @@
         "submission2_zero": "No submissions yet · {{average}} average",
         "submission2_one": "{{count}} submission · {{average}} average",
         "submission2_other": "{{count}} submissions · {{average}} average",
-        "noOtherText": "Everyone who chose “Other” left it blank."
+        "noOtherText": "Everyone who chose “Other” left it blank.",
+        "ranking_one": "Ranked once, average {{average}}",
+        "ranking_other": "Ranked {{count}} times, average {{average}}",
+        "notRanked": "Not ranked"
       }
     },
     "customReport": {
@@ -1421,6 +1424,7 @@
         "questionGroup": "Question group",
         "statement": "Statement",
         "pictureChoice": "Picture choice",
+        "ranking": "Ranking",
         "yesNo": "Yes/No",
         "email": "Email",
         "fullName": "Full name",
@@ -1532,6 +1536,10 @@
           "mxn": "MXN — Mexican peso",
           "nzd": "NZD — New Zealand dollar",
           "brl": "BRL — Brazilian real"
+        },
+        "ranking": {
+          "count": "Number to rank",
+          "all": "All"
         },
         "multipleChoice": {
           "unlimited": "Unlimited",

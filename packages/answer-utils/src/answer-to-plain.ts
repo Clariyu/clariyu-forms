@@ -4,6 +4,7 @@ import { helper } from '@heyform-inc/utils'
 
 import parser from './answer-parser'
 import { choiceMatrixAnswerText } from './choice-matrix'
+import { rankingAnswerText } from './ranking'
 
 export function answersToPlain(answers: Answer[]): string {
   return answers
@@ -35,6 +36,10 @@ export function parsePlainAnswer(answer: Answer, livePreview = false): string {
     case FieldKindEnum.MULTIPLE_CHOICE:
     case FieldKindEnum.PICTURE_CHOICE:
       value = parser.multipleChoice(answer)
+      break
+
+    case FieldKindEnum.RANKING:
+      value = rankingAnswerText(answer)
       break
 
     case FieldKindEnum.FULL_NAME:

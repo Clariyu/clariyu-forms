@@ -1,4 +1,4 @@
-import { CHOICES_FIELD_KINDS } from '@heyform-inc/shared-types-enums'
+import { CHOICES_FIELD_KINDS, FieldKindEnum } from '@heyform-inc/shared-types-enums'
 import { Process, Processor } from '@nestjs/bull'
 import { Job } from 'bull'
 import { OpenAI } from 'openai'
@@ -51,7 +51,10 @@ export class TranslateFormQueue extends BaseQueue {
         }
       }
 
-      if (CHOICES_FIELD_KINDS.includes(f.kind) && helper.isValidArray(f.properties?.choices)) {
+      if (
+        (CHOICES_FIELD_KINDS.includes(f.kind) || f.kind === FieldKindEnum.RANKING) &&
+        helper.isValidArray(f.properties?.choices)
+      ) {
         translations[f.id].choices = f.properties.choices.reduce(
           (prev, next) => ({ ...prev, [next.id]: next.label }),
           {}

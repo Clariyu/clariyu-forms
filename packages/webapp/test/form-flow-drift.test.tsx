@@ -56,6 +56,7 @@ const SAMPLES: Partial<Record<FieldKindEnum, { value: unknown; properties?: any 
   },
   [FieldKindEnum.MULTIPLE_CHOICE]: { value: { value: ['c1'] }, properties: { choices } },
   [FieldKindEnum.PICTURE_CHOICE]: { value: { value: ['c1'] }, properties: { choices } },
+  [FieldKindEnum.RANKING]: { value: ['c2', 'c1'], properties: { choices } },
   [FieldKindEnum.RATING]: { value: 3, properties: { total: 5 } },
   [FieldKindEnum.OPINION_SCALE]: { value: 3, properties: { total: 10 } },
   [FieldKindEnum.DATE_RANGE]: { value: { start: '2024-01-01', end: '2024-02-01' } },
