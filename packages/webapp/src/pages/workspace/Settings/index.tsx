@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AnchorNavigation } from '@/components'
 
 import BrandKitModal from './BrandKitModal'
+import WorkspaceBranding from './Branding'
 import WorkspaceConnectedAccounts from './ConnectedAccounts'
 import WorkspaceDeletion from './Deletion'
 import WorkspaceDeletionModal from './DeletionModal'
@@ -28,6 +29,10 @@ export default function WorkspaceSettings() {
                     value: 'general'
                   },
                   {
+                    label: t('settings.branding.title'),
+                    value: 'branding'
+                  },
+                  {
                     label: t('settings.connectedAccounts.title'),
                     value: 'connected-accounts'
                   },
@@ -41,6 +46,7 @@ export default function WorkspaceSettings() {
 
             <div className="flex-1">
               <WorkspaceGeneral />
+              <WorkspaceBranding />
               <WorkspaceConnectedAccounts />
               <WorkspaceDeletion />
             </div>
