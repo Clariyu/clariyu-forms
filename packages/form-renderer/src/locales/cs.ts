@@ -51,7 +51,7 @@ export default {
   'Thanks for completing this form. Now create your own form.':
     'Děkujeme za vyplnění formuláře. Nyní můžete vyplnit vlastní.',
   'Form unavailable': 'Formulář nedostupný',
-  'Create a heyform': 'Vytvořit formulář',
+  'Create a heyform': 'Done',
   "The form can't receive new submissions now.": 'Formulář nyní nenemůže přijímat nové odpovědi',
   "This page doesn't exist": 'Stránka neexistuje',
   'If you have any questions, please contact us.':

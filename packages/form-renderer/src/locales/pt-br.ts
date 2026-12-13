@@ -51,7 +51,7 @@ export default {
   'Thanks for completing this form. Now create your own form.':
     'Obrigado por preencher este formulário. Agora crie seu próprio formulário.',
   'Form unavailable': 'Formulário indisponível',
-  'Create a heyform': 'Crie um HeyForm',
+  'Create a heyform': 'Done',
   "The form can't receive new submissions now.":
     'O formulário não pode receber novos envios agora.',
   "This page doesn't exist": 'Esta página não existe',

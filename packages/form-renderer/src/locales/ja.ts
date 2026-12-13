@@ -51,7 +51,7 @@ export default {
   'Thanks for completing this form. Now create your own form.':
     'このフォームに記入いただきありがとうございます。今度は自分のフォームを作成してください。',
   'Form unavailable': 'フォームは利用できません',
-  'Create a heyform': 'heyformを作成する',
+  'Create a heyform': 'Done',
   "The form can't receive new submissions now.":
     'このフォームは現在新しい送信を受け付けていません。',
   "This page doesn't exist": 'このページは存在しません',

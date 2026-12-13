@@ -55,10 +55,12 @@ export default {
   'End date must be after start date': 'End date must be after start date',
   'Response ID': 'Response ID',
   'Thank you!': 'Thank you!',
+  'Thanks for completing this form.': 'Thanks for completing this form.',
+  'Thanks for completing this form.': 'Thanks for completing this form.',
   'Thanks for completing this form. Now create your own form.':
     'Thanks for completing this form. Now create your own form.',
   'Form unavailable': 'Form unavailable',
-  'Create a heyform': 'Create a heyform',
+  'Create a heyform': 'Done',
   "The form can't receive new submissions now.": "The form can't receive new submissions now.",
   "This page doesn't exist": "This page doesn't exist",
   'If you have any questions, please contact us.': 'If you have any questions, please contact us.',

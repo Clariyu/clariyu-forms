@@ -51,7 +51,7 @@ export default {
   'Thanks for completing this form. Now create your own form.':
     'Bu formu doldurduğunuz için teşekkürler. Şimdi kendi formunuzu oluşturun.',
   'Form unavailable': 'Form kullanılamıyor',
-  'Create a heyform': 'Bir heyform oluşturun',
+  'Create a heyform': 'Done',
   "The form can't receive new submissions now.": 'Form şu anda yeni gönderim alamıyor.',
   "This page doesn't exist": 'Bu sayfa mevcut değil',
   'If you have any questions, please contact us.':
