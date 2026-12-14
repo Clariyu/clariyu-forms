@@ -930,6 +930,7 @@ export const SUBMISSION_ANSWERS_GQL = gql`
     submissionAnswers(input: $input) {
       total
       answers {
+        submissionId
         kind
         value
         endAt

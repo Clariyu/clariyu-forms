@@ -166,20 +166,26 @@ export class SubmissionService {
       return []
     }
 
+    // The newest `limit` answers of each question. A shared cap of limit x questions let questions most
+    // people answer crowd out ones behind a branch, so a question with 5 answers could show 2.
     return this.submissionModel.aggregate([
+      {
+        $match: {
+          formId,
+          status: SubmissionStatusEnum.PUBLIC
+        }
+      },
       {
         $unwind: '$answers'
       },
       {
         $match: {
-          formId,
           'answers.id': {
             $in: fieldIds
           }
         }
       },
       { $sort: { endAt: -1 } },
-      { $limit: limit * fieldIds.length },
       {
         $group: {
           _id: '$answers.id',

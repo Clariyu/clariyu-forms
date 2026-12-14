@@ -71,11 +71,13 @@ export class SubmissionService {
     })
   }
 
+  // The Report lists 10 answers a page; the server's default page is 30, so page 2 used to skip
+  // answers 1-30 and come back empty.
   static answers(input: { formId: string; fieldId: string; page: number; otherOnly?: boolean }) {
     return apollo.query({
       query: SUBMISSION_ANSWERS_GQL,
       variables: {
-        input
+        input: { ...input, limit: 10 }
       },
       fetchPolicy: 'cache-first'
     })
