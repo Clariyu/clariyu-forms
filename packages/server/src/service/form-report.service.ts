@@ -144,6 +144,31 @@ export class FormReportService {
             break
           }
 
+          case FieldKindEnum.CHOICE_MATRIX: {
+            // Per row: how many people answered it, and how many picked each column.
+            const picks: any[] = helper.isArray(answer.value) ? answer.value : []
+            const columns = field.properties?.matrixColumns || []
+
+            response.chooses = (field.properties?.matrixRows || []).map(row => {
+              const prev: any = response.chooses.find((item: any) => item.id === row.id) || {}
+              const pick = picks.find(item => item?.rowId === row.id)
+
+              return {
+                id: row.id,
+                count: (prev.count ?? 0) + (pick ? 1 : 0),
+                columns: columns.map(column => {
+                  const prevColumn = (prev.columns || []).find((item: any) => item.id === column.id)
+
+                  return {
+                    id: column.id,
+                    count: (prevColumn?.count ?? 0) + (pick?.columnId === column.id ? 1 : 0)
+                  }
+                })
+              } as any
+            })
+            break
+          }
+
           case FieldKindEnum.OPINION_SCALE:
           case FieldKindEnum.RATING:
             const value = Number(answer.value)

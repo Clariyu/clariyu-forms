@@ -124,6 +124,62 @@ const Ratings: FC<RatingsProps> = ({ length, chooses }) => {
   )
 }
 
+// A grid question: one row per grid row, one cell per column with its count and its share of that row's
+// answers. The more people picked a cell, the stronger its tint; each row's most picked cell is bold.
+const Matrix: FC<ChoicesProps> = ({ chooses }) => {
+  const { t } = useTranslation()
+  const columns: any[] = chooses[0]?.columns || []
+
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full border-separate border-spacing-1 text-sm/6">
+        <thead>
+          <tr>
+            <th />
+            {columns.map(column => (
+              <th key={column.id} className="px-2 text-center font-medium">
+                {column.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {chooses.map(row => {
+            const total = row.count || 0
+            const top = Math.max(...(row.columns || []).map((cell: any) => cell.count || 0), 0)
+
+            return (
+              <tr key={row.id}>
+                <th className="py-1 pr-3 text-left font-medium">
+                  {row.label}
+                  <div className="text-xs font-normal opacity-60">
+                    {t('form.analytics.report.submission', { count: total })}
+                  </div>
+                </th>
+                {(row.columns || []).map((cell: any) => {
+                  const share = total > 0 ? (cell.count || 0) / total : 0
+
+                  return (
+                    <td
+                      key={cell.id}
+                      className={`rounded-md px-2 py-1 text-center ${cell.count > 0 && cell.count === top ? 'font-semibold' : ''}`}
+                      style={{
+                        background: `color-mix(in srgb, var(--heyform-report-chart) ${Math.round(4 + share * 36)}%, transparent)`
+                      }}
+                    >
+                      {cell.count || 0} · {toFixed(share * 100)}%
+                    </td>
+                  )
+                })}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 // Choices ordered by points: the top of each ranking of N earns N, the last earns 1 and a choice
 // left out earns 0, so "top 5 of 13" questions compare every choice. The bar is the share of the
 // leader's points; the text gives the choice's average position among those who ranked it.
@@ -177,6 +233,8 @@ const FormReportItem: FC<FormReportItemProps> = ({ index, response, isHideFieldE
   const isChoices = useMemo(() => CHOICE_FIELD_KINDS.includes(response.kind), [response.kind])
   const isRating = useMemo(() => RATING_FIELD_KINDS.includes(response.kind), [response.kind])
   const isRanking = response.kind === FieldKindEnum.RANKING
+  const isMatrix =
+    response.kind === FieldKindEnum.CHOICE_MATRIX && helper.isValidArray(response.chooses)
 
   const isHided = useMemo(
     () => isHideFieldEnabled && form?.customReport?.hiddenFields?.includes(response.id),
@@ -190,10 +248,12 @@ const FormReportItem: FC<FormReportItemProps> = ({ index, response, isHideFieldE
       return <Ratings length={response.properties?.total} chooses={response.chooses} />
     } else if (isRanking) {
       return <Rankings chooses={response.chooses} />
+    } else if (isMatrix) {
+      return <Matrix chooses={response.chooses} />
     } else {
       return <FormReportSubmissions response={response} />
     }
-  }, [isChoices, isRating, isRanking, response])
+  }, [isChoices, isRating, isRanking, isMatrix, response])
 
   return (
     <li className="heyform-report-item">

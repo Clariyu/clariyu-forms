@@ -79,6 +79,28 @@ export const ReportList: FC<ReportListProps> = ({ isHideFieldEnabled }) => {
             }))
           }
 
+          // Each grid row and column under its current label. Reports built before grids were tallied
+          // hold no rows, so the grid falls back to listing each answer.
+          if (field.kind === FieldKindEnum.CHOICE_MATRIX && helper.isValidArray(row.chooses)) {
+            const columns = field.properties?.matrixColumns || []
+
+            row.chooses = (field.properties?.matrixRows || []).map(matrixRow => {
+              const saved = row.chooses.find((item: any) => item.id === matrixRow.id) || {}
+
+              return {
+                id: matrixRow.id,
+                label: matrixRow.label,
+                count: saved.count || 0,
+                columns: columns.map(column => ({
+                  id: column.id,
+                  label: column.label,
+                  count:
+                    (saved.columns || []).find((item: any) => item.id === column.id)?.count || 0
+                }))
+              }
+            })
+          }
+
           if (helper.isEmpty(row.chooses)) {
             row.chooses = []
           }

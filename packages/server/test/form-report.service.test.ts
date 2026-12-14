@@ -149,9 +149,61 @@ async function testTotalsRankings() {
   ])
 }
 
+async function testTalliesChoiceMatrices() {
+  const grid = {
+    id: 'grid',
+    kind: FieldKindEnum.CHOICE_MATRIX,
+    properties: {
+      matrixRows: [
+        { id: 'fishing', label: 'Fishing' },
+        { id: 'cooking', label: 'Cooking' }
+      ],
+      matrixColumns: [
+        { id: 'love', label: 'Love it' },
+        { id: 'okay', label: "It's okay" }
+      ]
+    }
+  }
+  const chooses = await generate(
+    [grid],
+    [
+      [
+        answer('grid', grid.kind, [
+          { rowId: 'fishing', columnId: 'love' },
+          { rowId: 'cooking', columnId: 'okay' }
+        ])
+      ],
+      // A row left out isn't counted for that row.
+      [answer('grid', grid.kind, [{ rowId: 'fishing', columnId: 'love' }])],
+      // Picks for rows or columns the question no longer has are ignored.
+      [answer('grid', grid.kind, [{ rowId: 'gone', columnId: 'love' }])]
+    ]
+  )
+
+  assert.deepStrictEqual(chooses.grid, [
+    {
+      id: 'fishing',
+      count: 2,
+      columns: [
+        { id: 'love', count: 2 },
+        { id: 'okay', count: 0 }
+      ]
+    },
+    {
+      id: 'cooking',
+      count: 1,
+      columns: [
+        { id: 'love', count: 0 },
+        { id: 'okay', count: 1 }
+      ]
+    }
+  ])
+}
+
 async function run() {
   await testCountsOtherAnswersBesideOptions()
   await testTotalsRankings()
+  await testTalliesChoiceMatrices()
   await testRebuildsReportsSavedBeforeOtherWasCounted()
 }
 
