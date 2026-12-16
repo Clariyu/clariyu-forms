@@ -43,7 +43,8 @@ function harness(content: string) {
       chatCompletion: async () => ({ choices: [{ message: { content } }] })
     } as any,
     service as any,
-    { throttler: async () => undefined } as any
+    { throttler: async () => undefined } as any,
+    { themeSettingsForTeam: async () => undefined } as any
   )
   return {
     ai,

@@ -6,7 +6,7 @@ import { UseTemplateInput } from '@graphql'
 import { helper } from '@heyform-inc/utils'
 import { TeamModel, UserModel } from '@model'
 import { Args, Mutation, Resolver } from '@nestjs/graphql'
-import { FormService, TemplateService } from '@service'
+import { BrandKitService, FormService, TemplateService } from '@service'
 
 const DEFAULT_FORM_NAME = 'Untitled'
 
@@ -15,7 +15,8 @@ const DEFAULT_FORM_NAME = 'Untitled'
 export class UseTemplateResolver {
   constructor(
     private readonly formService: FormService,
-    private readonly templateService: TemplateService
+    private readonly templateService: TemplateService,
+    private readonly brandKitService: BrandKitService
   ) {}
 
   @Mutation(returns => String)
@@ -30,6 +31,9 @@ export class UseTemplateResolver {
     if (helper.isEmpty(template)) {
       throw new BadRequestException('The template does not exist')
     }
+
+    // Clariyu: our brand kit, when the workspace has one, instead of the template's own colors
+    const brandKitThemeSettings = await this.brandKitService.themeSettingsForTeam(team.id)
 
     const form = {
       teamId: team.id,
@@ -52,7 +56,7 @@ export class UseTemplateResolver {
         enableNavigationArrows: true,
         enableEmailNotification: true
       },
-      themeSettings: template.themeSettings,
+      themeSettings: brandKitThemeSettings ?? template.themeSettings,
       hiddenFields: template.hiddenFields || [],
       logics: [],
       draftLogics: template.logics || [],

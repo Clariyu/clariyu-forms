@@ -27,7 +27,11 @@ async function testUseTemplateOnlyLoadsPublishedTemplates() {
       }
     }
   }
-  const resolver = new UseTemplateResolver(formService as any, templateService as any)
+  const resolver = new UseTemplateResolver(
+    formService as any,
+    templateService as any,
+    { themeSettingsForTeam: async () => undefined } as any
+  )
 
   const formId = await resolver.useTemplate({ id: 'team_1' } as any, { id: 'user_1' } as any, {
     projectId: 'project_1',

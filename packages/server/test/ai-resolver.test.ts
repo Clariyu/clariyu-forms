@@ -40,7 +40,12 @@ async function testEveryAIMutationConsumesUserAndTeamQuota(selfHosted = false) {
       throttleCalls.push(args)
     }
   }
-  const resolver = new AIResolver(openAIService as any, formService as any, redisService as any)
+  const resolver = new AIResolver(
+    openAIService as any,
+    formService as any,
+    redisService as any,
+    { themeSettingsForTeam: async () => undefined } as any
+  )
   const team = {
     id: 'team-1',
     plan: {
@@ -97,7 +102,8 @@ async function testQuotaFailurePreventsOpenAIRequest() {
       throttler: async () => {
         throw quotaError
       }
-    } as any
+    } as any,
+    { themeSettingsForTeam: async () => undefined } as any
   )
 
   await assert.rejects(
@@ -114,7 +120,12 @@ async function testQuotaFailurePreventsOpenAIRequest() {
 }
 
 async function testExplicitPlanRestrictions() {
-  const resolver = new AIResolver({} as any, {} as any, {} as any)
+  const resolver = new AIResolver(
+    {} as any,
+    {} as any,
+    {} as any,
+    { themeSettingsForTeam: async () => undefined } as any
+  )
   for (const plan of [{}, { aiForm: false }, { aiForm: true, themeCustomization: false }]) {
     const team = { id: 'team-1', plan } as any
     const user = { id: 'user-1' } as any
@@ -155,7 +166,8 @@ async function testInvalidAIFieldsAreRejected() {
         created = true
       }
     } as any,
-    { throttler: async () => undefined } as any
+    { throttler: async () => undefined } as any,
+    { themeSettingsForTeam: async () => undefined } as any
   )
   await assert.rejects(
     () =>

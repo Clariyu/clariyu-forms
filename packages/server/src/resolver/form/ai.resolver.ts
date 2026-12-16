@@ -24,7 +24,7 @@ import { GqlThrottlerGuard } from '@guard'
 import { helper, ms, parseJson } from '@heyform-inc/utils'
 import { FormModel, TeamModel, UserModel } from '@model'
 import { Args, Mutation, Resolver } from '@nestjs/graphql'
-import { FormService, OpenAIService, RedisService } from '@service'
+import { BrandKitService, FormService, OpenAIService, RedisService } from '@service'
 import { Logger, parseAIJson } from '@utils'
 import { GraphQLJSONObject } from 'graphql-type-json'
 
@@ -61,7 +61,8 @@ export class AIResolver {
   constructor(
     private readonly openAIService: OpenAIService,
     private readonly formService: FormService,
-    private readonly redisService: RedisService
+    private readonly redisService: RedisService,
+    private readonly brandKitService: BrandKitService
   ) {}
 
   @Mutation(returns => String)
@@ -86,10 +87,13 @@ export class AIResolver {
       throw new InternalServerErrorException('Failed to generate question object')
     }
 
+    const themeSettings = await this.brandKitService.themeSettingsForTeam(team.id)
+
     return this.formService.create({
       teamId: team.id,
       projectId: input.projectId,
       memberId: user.id,
+      ...(themeSettings ? { themeSettings } : {}),
       name: typeof json.name === 'string' && json.name.trim() ? json.name.trim() : input.topic,
       fields: [],
       _drafts: JSON.stringify(

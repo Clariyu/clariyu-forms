@@ -3,6 +3,7 @@ import { CreateBrandKitInput } from '@graphql'
 import { TeamModel } from '@model'
 import { Args, Mutation, Resolver } from '@nestjs/graphql'
 import { BrandKitService } from '@service'
+import { assertSafeTheme } from '@utils'
 
 @Resolver()
 @Auth()
@@ -15,6 +16,8 @@ export class CreateBrandKitResolver {
     @Team() team: TeamModel,
     @Args('input') input: CreateBrandKitInput
   ): Promise<string> {
+    assertSafeTheme(input.theme)
+
     const brandKit = await this.brandKitService.findByTeamId(team.id)
 
     if (brandKit) {

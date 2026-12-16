@@ -42,7 +42,12 @@ function formOf(store: ReturnType<typeof createWorkspaceStore>, formId: string) 
 
 async function testNewFormIsAnUnpublishedDraft() {
   const { store, collaborator, teamId, projectId } = await setup()
-  const resolver = new CreateFormResolver(store.formService as any)
+  const resolver = new CreateFormResolver(
+    store.formService as any,
+    {
+      themeSettingsForTeam: async () => undefined
+    } as any
+  )
   const { team } = await store.inProject(collaborator, projectId)
 
   const formId = await resolver.createForm(team, collaborator as any, {
@@ -72,7 +77,12 @@ async function testNewFormIsAnUnpublishedDraft() {
 
 async function testFormWithoutANameIsUntitled() {
   const { store, owner, projectId } = await setup()
-  const resolver = new CreateFormResolver(store.formService as any)
+  const resolver = new CreateFormResolver(
+    store.formService as any,
+    {
+      themeSettingsForTeam: async () => undefined
+    } as any
+  )
   const { team } = await store.inProject(owner, projectId)
 
   for (const name of [undefined, '', '   ']) {

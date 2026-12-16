@@ -73,7 +73,8 @@ async function main() {
           return 'new-form'
         }
       } as any,
-      service
+      service,
+      { themeSettingsForTeam: async () => undefined } as any
     )
     assert.strictEqual(
       await use.useTemplate({ id: 'team' } as any, { id: 'user' } as any, {

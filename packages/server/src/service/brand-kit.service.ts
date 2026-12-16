@@ -30,6 +30,21 @@ export class BrandKitService {
     return result.id
   }
 
+  // Clariyu: new forms start with the workspace's brand kit (logo, theme and custom CSS), the same thing clicking the
+  // brand kit card in a form's Design > Theme applies. Undefined when the workspace has no brand kit yet.
+  public async themeSettingsForTeam(teamId: string): Promise<Record<string, any> | undefined> {
+    const brandKit = await this.findByTeamId(teamId)
+
+    if (!brandKit?.theme || Object.keys(brandKit.theme).length === 0) {
+      return undefined
+    }
+
+    return {
+      ...(brandKit.logo ? { logo: brandKit.logo } : {}),
+      theme: { ...brandKit.theme }
+    }
+  }
+
   public async update(teamId: string, updates: Record<string, any>): Promise<boolean> {
     const result = await this.brandKitModel.updateOne(
       {

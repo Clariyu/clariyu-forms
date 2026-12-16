@@ -5,14 +5,17 @@ import { CreateFormInput } from '@graphql'
 import { helper, nanoid } from '@heyform-inc/utils'
 import { TeamModel, UserModel } from '@model'
 import { Args, Mutation, Resolver } from '@nestjs/graphql'
-import { FormService } from '@service'
+import { BrandKitService, FormService } from '@service'
 
 const DEFAULT_FORM_NAME = 'Untitled'
 
 @Resolver()
 @Auth()
 export class CreateFormResolver {
-  constructor(private readonly formService: FormService) {}
+  constructor(
+    private readonly formService: FormService,
+    private readonly brandKitService: BrandKitService
+  ) {}
 
   @Mutation(returns => String)
   @ProjectGuard()
@@ -46,9 +49,12 @@ export class CreateFormResolver {
       }
     ]
 
+    const themeSettings = await this.brandKitService.themeSettingsForTeam(team.id)
+
     return await this.formService.create({
       teamId: team.id,
       memberId: user.id,
+      ...(themeSettings ? { themeSettings } : {}),
       fields: [],
       _drafts: JSON.stringify(fields),
       fieldsUpdatedAt: 0,

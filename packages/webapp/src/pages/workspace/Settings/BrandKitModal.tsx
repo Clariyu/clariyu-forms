@@ -14,10 +14,10 @@ import { WorkspaceService } from '@/services'
 import { useParam } from '@/utils'
 import { helper, pickObject } from '@heyform-inc/utils'
 
-import { Button, ColorPicker, Form, ImageFormPicker, Modal, Select } from '@/components'
+import { Button, ColorPicker, Form, ImageFormPicker, Input, Modal, Select } from '@/components'
 import { useAppStore, useModal, useWorkspaceStore } from '@/store'
 
-import { BackgroundImage } from '../../form/Builder/RightSidebar/Design/Customize'
+import { BackgroundBlur, BackgroundImage } from '../../form/Builder/RightSidebar/Design/Customize'
 import ImageBrightness from '../../form/Builder/RightSidebar/Question/ImageBrightness'
 
 const ModalComponent = () => {
@@ -250,8 +250,21 @@ const ModalComponent = () => {
                   <Form.Item name="backgroundBrightness">
                     <ImageBrightness imageURL={values?.backgroundImage} />
                   </Form.Item>
+                  <Form.Item name="backgroundBlur" className="mt-4">
+                    <BackgroundBlur />
+                  </Form.Item>
                 </div>
               )}
+
+              {/* Clariyu: custom CSS in the brand kit, so it travels with the brand kit onto forms */}
+              <div className="border-accent-light mt-2 border-t pt-2">
+                <Form.Item
+                  name="customCSS"
+                  label={String(t('form.builder.design.customize.customCSS'))}
+                >
+                  <Input.TextArea className="mt-2" rows={4} />
+                </Form.Item>
+              </div>
             </div>
           </div>
 

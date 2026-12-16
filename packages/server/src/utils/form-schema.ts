@@ -274,3 +274,27 @@ export function isSafeCSSValue(value?: string): boolean {
 
   return !UNSAFE_CSS_VALUE_REGEX.test(value) && !value.includes('\u0000')
 }
+
+// Clariyu: the brand kit's theme gets the same checks as a form's theme, since picking the brand kit (or making a
+// new form) copies it onto forms as is.
+export function assertSafeTheme(theme?: Record<string, any>) {
+  if (!isSafeCustomCSS(theme?.customCSS)) {
+    throw new BadRequestException('Custom CSS contains unsafe HTML characters')
+  }
+
+  if (!isSafeCSSValue(theme?.backgroundImage)) {
+    throw new BadRequestException('Background image value contains unsafe CSS characters')
+  }
+
+  const colorValues = [
+    theme?.questionTextColor,
+    theme?.answerTextColor,
+    theme?.buttonBackground,
+    theme?.buttonTextColor,
+    theme?.backgroundColor
+  ]
+
+  if (colorValues.some(value => !isSafeCSSValue(value))) {
+    throw new BadRequestException('Theme color value contains unsafe CSS characters')
+  }
+}
